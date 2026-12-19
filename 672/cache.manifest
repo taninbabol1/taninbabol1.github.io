@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# bg-video v6
+# bg-video v7
 
 CACHE: 
 ../style.css
@@ -7,7 +7,7 @@ CACHE:
 ../public/assets/aistudio/tanin-bg.gif
 ../public/assets/aistudio/tanin-poster.jpg
 frontend.js
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.bin
 index.html
 jb2.js
 OystersMenu-v1.3.8-v1.00.bin

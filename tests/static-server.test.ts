@@ -15,7 +15,7 @@ test('getMimeType returns required MIME types for PS4 host assets', () => {
   assert.equal(getMimeType('g2all/700/alert.js'), 'application/javascript; charset=utf-8');
   assert.equal(getMimeType('g2all/700/module.mjs'), 'application/javascript; charset=utf-8');
   assert.equal(getMimeType('g2all/700.manifest'), 'text/cache-manifest; charset=utf-8');
-  assert.equal(getMimeType('g2all/goldhen_2.4b18.14.bin'), 'application/octet-stream');
+  assert.equal(getMimeType('g2all/goldhen_2.4b19.bin'), 'application/octet-stream');
   assert.equal(getMimeType('g2all/700/kpatch/700.elf'), 'application/octet-stream');
   assert.equal(getMimeType('public/assets/aistudio/Tanin1080p_b1930797.webm'), 'video/webm');
   assert.equal(getMimeType('public/assets/aistudio/tanin-bg.mp4'), 'video/mp4');
@@ -27,7 +27,7 @@ test('getCacheControl distinguishes media/binaries from HTML, JS, CSS, and manif
   assert.equal(getCacheControl('public/assets/aistudio/Tanin1080p_b1930797.webm'), 'public, max-age=3600');
   assert.equal(getCacheControl('public/assets/aistudio/tanin-bg.mp4'), 'public, max-age=3600');
   assert.equal(getCacheControl('public/assets/aistudio/tanin-poster.jpg'), 'public, max-age=3600');
-  assert.equal(getCacheControl('g2all/goldhen_2.4b18.14.bin'), 'public, max-age=3600');
+  assert.equal(getCacheControl('g2all/goldhen_2.4b19.bin'), 'public, max-age=3600');
   assert.equal(getCacheControl('index.html'), 'no-cache');
   assert.equal(getCacheControl('bg-video.js'), 'no-cache');
   assert.equal(getCacheControl('style.css'), 'no-cache');
@@ -136,7 +136,7 @@ test('static handler serves root, assets, manifests, binaries, video ranges, ETa
     assert.equal(assetFallbackRes.headers.get('content-type'), 'video/webm');
     assert.equal(assetFallbackRes.headers.get('cache-control'), 'public, max-age=3600');
 
-    const binRes = await fetch(`${baseUrl}/g2all/goldhen_2.4b18.14.bin`, { method: 'HEAD' });
+    const binRes = await fetch(`${baseUrl}/g2all/goldhen_2.4b19.bin`, { method: 'HEAD' });
     assert.equal(binRes.status, 200);
     assert.equal(binRes.headers.get('content-type'), 'application/octet-stream');
     assert.equal(binRes.headers.get('cache-control'), 'public, max-age=3600');
@@ -199,9 +199,7 @@ test('all offline manifests list existing local assets and bg-video GIF/poster a
     '900v3/cache.manifest',
     'g2all/505.manifest',
     'g2all/700.manifest',
-    'g2all/900.manifest',
-    'g2all/css.manifest',
-    'g2all/slopkit.manifest',
+    'g2all/wobkot.manifest',
   ];
   for (const manifestRel of manifests) {
     const manifestPath = path.join(ROOT_DIR, manifestRel);

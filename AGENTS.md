@@ -47,7 +47,7 @@ This repository tracks both the production repository (`origin`) and the upstrea
 ### Git Safety Rules
 - **Never commit custom code on `upstream-main`.**
 - **Never run `git rebase` on `main` or `git push --force`** unless explicitly instructed by the user. Upstream updates are integrated via `git merge upstream-main` into `main` (see [DEPLOYMENT.md](docs/DEPLOYMENT.md)).
-- **Minimize upstream merge conflicts:** Avoid editing core exploit scripts (`505/exploit.js`, `672*/`, `900*/`, `g2all/700/`, `g2all/900/`, `g2all/css/`, `g2all/slopkit/`) unless the task explicitly targets them. Prefer additive, isolated files (e.g., a custom CSS override or modular JS file) over rewriting upstream HTML/JS inline.
+- **Minimize upstream merge conflicts:** Avoid editing core exploit scripts (`505/exploit.js`, `672*/`, `900*/`, `g2all/700/`, `g2all/wobkot/`) unless the task explicitly targets them. Prefer additive, isolated files (e.g., a custom CSS override or modular JS file) over rewriting upstream HTML/JS inline.
 - Use clean, conventional commit prefixes: `feat:`, `fix:`, `style:`, `docs:`, `chore:`.
 
 ---
@@ -59,7 +59,7 @@ This repository tracks both the production repository (`origin`) and the upstrea
 - Do not introduce Node/Webpack/Vite build pipelines, TypeScript compilation steps, or external runtime CDN dependencies—every offline host page must run directly from static files on the PS4 WebKit Browser.
 - Respect PS4 WebKit compatibility:
   - Legacy hosts (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `restore/`) use plain ES5-compatible `<script>` tags and `XMLHttpRequest`.
-  - ES Modules (`type="module"`) are used only in `g2all/700/`, `g2all/900/`, and `g2all/slopkit/` (FW `7.00`+ / `9.00`+ / `11.50`+).
+  - ES Modules (`type="module"`) are used only in `g2all/700/` (FW `7.00`–`8.52`); `g2all/wobkot/` (`9.00`–`14.02`) loads via classic `<script src="wobkot/main.js">`.
 - Always keep relative asset paths accurate (`../style.css`, `../../style.css`).
 - Whenever adding, renaming, or removing an asset used by an offline host, update its corresponding `*.manifest` file and bump the manifest content so PS4 AppCache detects the update.
 - Avoid unrelated changes to untouched firmware directories.
