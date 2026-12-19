@@ -10,6 +10,10 @@ All notable changes to `p4jb` will be documented in this file.
 - Configured production deployment target `https://github.com/taninbabol1/taninbabol1.github.io` (live at `https://taninbabol1.github.io/`) and updated project documentation for multi-maintainer handoff.
 
 ### Changed
+- Synced upstream `GamerHack/GamerHack.github.io` (`upstream/main` @ `be801d1`) while preserving all `TANIN` branding and hybrid online/offline background playback (`bg-video.js`, `tanin-bg.gif`, `tanin-poster.jpg`, `../style.css`):
+  - Updated GoldHEN across `505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, and `g2all/` from `v2.4b18.14` to `v2.4b19` (`goldhen_2.4b19.bin`).
+  - Replaced `g2all/900/`, `g2all/css/`, and `g2all/slopkit/` (and their cache pages/manifests) with the unified `g2all/wobkot/` engine (`g2all/cachewobkot.html`, `g2all/wobkot.manifest` using forward slashes `/`) for firmware `9.00`–`14.02`, and bumped all 8 offline manifests to `# bg-video v7`.
+  - Updated `g2all/505/exploit.js`, `g2all/700/lapse.js`, added upstream `g2all/GoldHEN.svg` and `g2all/style.css` (keeping `../style.css` linked on `g2all/` pages to preserve the background layer), and updated `tests/static-server.test.ts` and `/docs`.
 - Switched `bg-video.js` and all 10 `*.manifest` files (`# bg-video v6`) to a hybrid online/offline background architecture for PS4 WebKit:
   - Generated optimized `public/assets/aistudio/tanin-bg.gif` (`560x315`, 32 frames, `~1.6 MB`) from `Tanin1080p_b1930797.webm` and cached `tanin-bg.gif` + `tanin-poster.jpg` in all 10 `*.manifest` files (replacing unplayable-offline `.webm`/`.mp4` AppCache entries).
   - Updated `bg-video.js` to serve direct `<video>` when online (`tanin-bg.mp4` on PS4, `.webm`/`.mp4` on desktop) and automatically fall back to `tanin-bg.gif` when `navigator.onLine === false`, on `<video>` `error`, or if `<video>` fails to buffer within `2500ms` (covering offline fake-DNS PS4 setups).
