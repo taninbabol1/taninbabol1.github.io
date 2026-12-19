@@ -10,6 +10,8 @@ All notable changes to `p4jb` will be documented in this file.
 - Configured production deployment target `https://github.com/taninbabol1/taninbabol1.github.io` (live at `https://taninbabol1.github.io/`) and updated project documentation for multi-maintainer handoff.
 
 ### Changed
+- Updated background media assets (`public/assets/aistudio/`) with the revised corporate motion-graphics TANIN video and poster, and bumped all 8 `*.manifest` files to `# bg-video v9`:
+  - Audio-stripped `tanin-bg.webm` (`1920x1080` VP9, `10.01s`, `471 KB`), audio-stripped `tanin-bg.mp4` (`1280x720` H.264 Main L3.1 `+faststart`, `10.00s`, `580 KB`), `tanin-poster.jpg` (`1280x720` JPEG, `57 KB`), and full 10s offline loop `tanin-bg.gif` (`560x315`, `5 fps`, `50 frames`, `64 colors`, `1.8 MB`).
 - Replaced background video and image assets across all 20 HTML host pages with the new white geometric TANIN branding media and bumped all 8 `*.manifest` files to `# bg-video v8`:
   - Replaced `Tanin1080p_b1930797.webm` with audio-stripped `public/assets/aistudio/tanin-bg.webm` (`1920x1080` VP9, `10.01s`, `444 KB`), regenerated audio-stripped `public/assets/aistudio/tanin-bg.mp4` (`1280x720` H.264 Main L3.1 `+faststart`, `10.00s`, `485 KB`), regenerated `public/assets/aistudio/tanin-poster.jpg` (`1280x720` JPEG, `45 KB`) from the uploaded `.webp` image, and built full 10s offline loop `public/assets/aistudio/tanin-bg.gif` (`560x315`, `6 fps`, `60 frames`, `96 colors`, `1.8 MB`).
   - Updated `.p4jb-bg-scrim` in `style.css` from `rgba(10, 12, 18, 0.35)` to `rgba(10, 12, 18, 0.55)` to preserve white/yellow text readability over the bright background.
