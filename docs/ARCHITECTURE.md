@@ -42,8 +42,8 @@
 
 ### Multi-FW Auto-Host (`g2all/`)
 - Inspects `navigator.userAgent` with `/PlayStation 4[ /]([\d.]+)/i`.
-- Routes uncached clients (`window.applicationCache.status == '0'`) to a firmware-family cache installer (`cache505.html`, `cache700.html`, `cachewobkot.html`).
-- Routes cached clients to the matching exploit entrypoint (`505/exploit.js`, `700/alert.js`, or `wobkot/main.js`) and loads `g2all/goldhen_2.4b19.bin`.
+- Routes uncached clients (`window.applicationCache.status == '0'`) to a firmware-family cache installer (`cache505.html`, `cache700.html`, `cache900.html`, `cachecss.html`, `cacheslopkit.html`).
+- Routes cached clients to the matching exploit entrypoint (`505/exploit.js`, `700/alert.js`, `900/alert.js`, `css/main.js`, or `slopkit/*`) and loads `g2all/goldhen_2.4b18.14.bin`.
 
 ### Dedicated Legacy Hosts (`505/`, `672goldhen/`, `672/`, `900goldhen/`, `900v3/`)
 - Single-firmware hosts supporting either automatic GoldHEN (`672goldhen/`, `900goldhen/`) or full interactive payload dashboards (`505/`, `672/`, `900v3/`).
@@ -66,11 +66,13 @@ flowchart TD
     Root --> H900["900v3/ (Host v3.0)"]
     Root --> Restore["restore/ (User's Guide Restorer)"]
 
-    G2All -->|"applicationCache.status == 0"| C2["cache505 / cache700 / cachewobkot"]
+    G2All -->|"applicationCache.status == 0"| C2["cache505 / cache700 / cache900 / cachecss / cacheslopkit"]
     G2All -->|"Cached"| Router["UA Firmware Router (g2all/index.html)"]
     Router -->|"5.05 - 5.07"| E505["g2all/505/exploit.js"]
     Router -->|"7.00 - 8.52"| E700["g2all/700/alert.js -> psfree.js + lapse.js"]
-    Router -->|"9.00 - 14.02"| EWobkot["g2all/wobkot/main.js"]
+    Router -->|"9.00 - 9.60"| E900["g2all/900/alert.js -> psfree.js + lapse.js"]
+    Router -->|"10.00 - 11.02"| ECSS["g2all/css/main.js -> doJb()"]
+    Router -->|"11.50 - 14.02"| ESlop["g2all/slopkit/ (chain_lapse / jb)"]
 ```
 
 ---
@@ -107,11 +109,12 @@ p4jb/
 │   ├── index.html             # UA parser & firmware router
 │   ├── cache*.html            # Per-family cache installers
 │   ├── *.manifest             # Per-family AppCache manifests
-│   ├── goldhen_2.4b19.bin     # Shared GoldHEN binary
-│   ├── GoldHEN.svg / style.css # Upstream g2all visual assets (kept for sync parity; pages load ../style.css)
+│   ├── goldhen_2.4b18.14.bin  # Shared GoldHEN binary
 │   ├── 505/                   # 5.05 exploit.js
 │   ├── 700/                   # PSFree + Lapse (7.00-8.52) + kpatch/*.elf
-│   └── wobkot/                # Unified 9.00-14.02 exploit chain (main/misc/userland/kernel/worker/ps4)
+│   ├── 900/                   # PSFree + Lapse (9.00-9.60) + kpatch/*.elf
+│   ├── css/                   # 10.00-11.02 chain + workers + ps4/patches/*.bin
+│   └── slopkit/               # 11.50-14.02 chains + patches/*.bin
 └── restore/                   # User's Guide restore hosts (505, 672, 672goldhen, 900goldhen, 900v3)
 ```
 
@@ -139,7 +142,7 @@ See [DECISIONS.md](DECISIONS.md) for full ADRs covering:
 ## 10. Performance Considerations
 
 - `html { overflow: hidden; }` prevents scroll reflow on PS4 WebKit.
-- Splitting `g2all/` into 3 separate firmware-family manifests (`505.manifest`, `700.manifest`, `wobkot.manifest`) avoids forcing a console to download and cache exploit scripts for other firmware versions.
+- Splitting `g2all/` into 5 separate firmware-family manifests (`505.manifest`, `700.manifest`, `900.manifest`, `css.manifest`, `slopkit.manifest`) avoids forcing a console to download and cache gigabytes/megabytes of exploit scripts for other firmware versions.
 - Inline `<script>` heap-spray / primitive setup (`672*/index.html`) executes immediately on load; avoid heavy DOM thrashing during WebKit heap sprays.
 
 ---
@@ -154,7 +157,7 @@ See [DECISIONS.md](DECISIONS.md) for full ADRs covering:
 ## 12. Failure Scenarios & Known Baseline Quirks
 
 - **Known Baseline Quirk — Backslashes in `g2all/*.manifest`:**
-  - `g2all/505.manifest` and `g2all/700.manifest` currently use Windows backslashes (`\`, e.g., `700\alert.js`) instead of forward slashes (`/`), whereas `g2all/wobkot.manifest` uses forward slashes (`/`). On strict HTTP/Linux servers (like GitHub Pages) or WebKit URL resolvers, backslashes in manifest URLs can cause 404s during AppCache installation. This is documented as a baseline issue to verify and normalize in a dedicated fix branch.
+  - `g2all/505.manifest`, `g2all/700.manifest`, `g2all/900.manifest`, `g2all/css.manifest`, and `g2all/slopkit.manifest` currently use Windows backslashes (`\`, e.g., `700\alert.js`) instead of forward slashes (`/`). On strict HTTP/Linux servers (like GitHub Pages) or WebKit URL resolvers, backslashes in manifest URLs can cause 404s during AppCache installation. This is documented as a baseline issue to verify and normalize in a dedicated fix branch.
 - **Root `index.html` Line 8 Typo (Fixed):**
   - Upstream baseline had `var histlength=history.length;history.go(-histlength 2);` (missing operator before `2`), throwing `Uncaught SyntaxError: missing ) after argument list`. Fixed to `history.go(-histlength);` matching the `cache.html` sub-hosts.
 - **Online-Only Payloads Offline:** Clicking `PS4 Trainer Web` or online Game Mods while offline fails network navigation.
