@@ -50,7 +50,7 @@
     var prefix = getRootPrefix();
     var posterUrl = prefix + 'public/assets/aistudio/tanin-poster.jpg';
     var gifUrl = prefix + 'public/assets/aistudio/tanin-bg.gif';
-    var webmUrl = prefix + 'public/assets/aistudio/tanin-bg.webm';
+    var webmUrl = prefix + 'public/assets/aistudio/Tanin1080p_b1930797.webm';
     var mp4Url = prefix + 'public/assets/aistudio/tanin-bg.mp4';
 
     var layer = document.createElement('div');
