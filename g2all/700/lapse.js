@@ -1712,7 +1712,7 @@ export async function kexploit() {
   }
 
   if (localStorage.ExploitLoaded === "yes" && sessionStorage.ExploitLoaded != "yes") {
-    msgs.innerHTML = "GoldHEN is Already Loaded ...";
+    msgs.innerHTML = "دستگاه کپی خور شده هست.";
     return new Promise(() => {});
   }
 
@@ -1876,7 +1876,7 @@ function runPayload(path) {
 }
 
 function hostFail() {
-    msgs.innerHTML = "Failed to Load! Restart Your Console ...";
+    msgs.innerHTML = "عملیات شکست خورد ، لطفا کنسول خود را خاموش و روشن کنید.";
     msgs.style.color = "yellow";
 }
 
@@ -1884,7 +1884,7 @@ kexploit().then(() => {
     setTimeout(() => {
         try {
             runPayload("./goldhen_2.4b19.3.bin");
-            msgs.innerHTML = "GoldHEN v2.4b19.3 Loaded ...";
+            msgs.innerHTML = "عملیات موفقیت آمیز بود.";
         } catch (e) {
             hostFail();
         }
