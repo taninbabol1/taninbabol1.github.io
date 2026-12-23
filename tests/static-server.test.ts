@@ -16,12 +16,12 @@ test('getMimeType returns required MIME types for PS4 host assets', () => {
   assert.equal(getMimeType('g2all/700.manifest'), 'text/cache-manifest; charset=utf-8');
   assert.equal(getMimeType('g2all/goldhen_2.4b19.3.bin'), 'application/octet-stream');
   assert.equal(getMimeType('g2all/700/kpatch/700.elf'), 'application/octet-stream');
-  assert.equal(getMimeType('img.png'), 'image/png');
+  assert.equal(getMimeType('tanin-logo.png'), 'image/png');
   assert.equal(getMimeType('IMG.JPG'), 'image/jpeg');
 });
 
 test('getCacheControl distinguishes media/binaries from HTML, JS, CSS, and manifests', () => {
-  assert.equal(getCacheControl('img.png'), 'public, max-age=3600');
+  assert.equal(getCacheControl('tanin-logo.png'), 'public, max-age=3600');
   assert.equal(getCacheControl('g2all/goldhen_2.4b19.3.bin'), 'public, max-age=3600');
   assert.equal(getCacheControl('index.html'), 'no-cache');
   assert.equal(getCacheControl('style.css'), 'no-cache');
@@ -90,14 +90,14 @@ test('static handler serves root, assets, manifests, binaries, video ranges, ETa
     assert.equal(jsRes.status, 200);
     assert.equal(jsRes.headers.get('content-type'), 'application/javascript; charset=utf-8');
 
-    const bgRes = await fetch(`${baseUrl}/img.png`);
+    const bgRes = await fetch(`${baseUrl}/tanin-logo.png`);
     assert.equal(bgRes.status, 200);
     assert.equal(bgRes.headers.get('content-type'), 'image/png');
     assert.equal(bgRes.headers.get('cache-control'), 'public, max-age=3600');
     const bgEtag = bgRes.headers.get('etag');
     assert.ok(bgEtag);
 
-    const conditionalRes = await fetch(`${baseUrl}/img.png`, {
+    const conditionalRes = await fetch(`${baseUrl}/tanin-logo.png`, {
       headers: { 'If-None-Match': bgEtag },
     });
     assert.equal(conditionalRes.status, 304);
@@ -151,7 +151,7 @@ test('static handler serves root, assets, manifests, binaries, video ranges, ETa
   });
 });
 
-test('all offline manifests list existing local assets and static img.png without video scripts', () => {
+test('all offline manifests list existing local assets and lightweight tanin-logo.png without video scripts', () => {
   const manifests = [
     '505/cache.manifest',
     '672/cache.manifest',
@@ -166,8 +166,13 @@ test('all offline manifests list existing local assets and static img.png withou
     const manifestPath = path.join(ROOT_DIR, manifestRel);
     const manifestDir = path.dirname(manifestPath);
     const content = fs.readFileSync(manifestPath, 'utf8');
-    assert.match(content, /\.\.\/img\.png/);
-    assert.match(content, /\.\.\/style\.css/);
+    if (manifestRel.startsWith('g2all/')) {
+      assert.match(content, /^tanin-logo\.png$/m);
+      assert.match(content, /^style\.css$/m);
+    } else {
+      assert.match(content, /\.\.\/tanin-logo\.png/);
+      assert.match(content, /\.\.\/style\.css/);
+    }
     assert.doesNotMatch(content, /bg-video|aistudio|\.(mp4|webm|gif)\b/i);
     let inNetwork = false;
     for (const rawLine of content.split(/\r?\n/)) {

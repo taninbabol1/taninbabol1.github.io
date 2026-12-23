@@ -1,8 +1,8 @@
 CACHE MANIFEST
-# static-bg v1
+# static-bg v2
 
 CACHE: 
-../img.png
+../tanin-logo.png
 ../style.css
 app2usb.bin
 backup.bin

@@ -9,7 +9,7 @@
 - **Style:** Dark, high-contrast, TV-centric console utility interface.
 - **Mood:** Technical, direct, retro-console dashboard designed for viewing from a couch on a television screen via the PS4 browser.
 - **Design Principles:**
-  - High contrast white text with dark drop shadows over a pure static full-screen background image (`img.png`, lossless `1024x576` PNG, with solid `#ffffff` fallback and no overlay/scrim).
+  - High contrast dark text (`#0f172a`) over a lightweight pure-CSS geometric light background (`#f4f6f9`), centered transparent vector-rendered `tanin-logo.png` (`310x425`, `~11.4 KB`), and fixed phone/Instagram contact footer across all 20 HTML pages.
   - Large, uniform rectangular hit targets optimized for DualShock 4 analog-stick cursor navigation.
   - Zero external font or icon network dependencies so the entire UI renders identically offline.
   - Immediate single-line status feedback (`#msgs`) on button hover and exploit progress.
@@ -20,7 +20,7 @@
 
 - **Current Baseline Name:** `PS4 Exploit Host by GamerHack` (to be updated when `p4jb` custom branding is applied).
 - **Logo / Imagery:**
-  - `img.png` (`1024x576`, lossless PNG, `~120 KB`) — Pure static full-viewport background image applied via `style.css` (`html { background-image: url('img.png'); }`) across root and all host pages (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `g2all/`, `restore/`), cached offline in all 8 `*.manifest` files.
+  - `tanin-logo.png` and `g2all/tanin-logo.png` (`310x425`, transparent PNG rendered at 300 DPI from `tanin logo 17.ai`, `~11.4 KB`) — Centered fixed logo displayed over the lightweight CSS geometric background (`#f4f6f9`) via `style.css` (`body::before`) and `g2all/style.css` (`#msgs::after`) across all 20 HTML host pages, keeping WebKit RAM usage minimal (`< 0.6 MB` decoded vs `16.6 MB` for a full `2720x1530` wallpaper).
   - `btc.jpg`, `eth.jpg` — `150px × 150px` QR code images inside `#crypto` on `index.html`.
 - **Brand Voice:** Concise, imperative, console-status messaging (e.g., `"Select Your Firmware"`, `"Loading GoldHEN v2.4b18.14... Please Wait"`, `"Cache Installed Successfully ✔"`).
 
@@ -32,7 +32,7 @@ All color tokens below are extracted directly from `style.css` and inline HTML a
 
 | Role | Value | Usage |
 | :--- | :--- | :--- |
-| **Background Fallback** | `#ffffff` | `html` solid fallback color beneath `img.png` |
+| **Background** | `#f4f6f9` | Pure-CSS geometric light gradient background in `style.css` and `g2all/style.css` |
 | **Primary Button** | `#003263` | Default `.btn` fill (deep navy blue) |
 | **Primary Button Hover** | `#0069d9` | `.btn:hover` fill (bright blue) |
 | **Multi-FW Highlight Button** | `#b8860b` | `.btn-multi` fill (dark goldenrod for `GoldHEN Multi FW`) |

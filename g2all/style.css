@@ -1,6 +1,6 @@
 html {
-    background-color: #080809;
-    color: #ffffff;
+    background-color: #f4f6f9;
+    color: #0f172a;
     text-align: center;
     overflow: hidden;
 }
@@ -13,30 +13,30 @@ body {
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #080809;
+    background-color: #f4f6f9;
     background-image:
         linear-gradient(
-            90deg,
-            #080809 0%,
-            rgba(8, 8, 9, 0.85) 8%,
-            rgba(8, 8, 9, 0) 22%,
-            rgba(8, 8, 9, 0) 78%,
-            rgba(8, 8, 9, 0.85) 92%,
-            #080809 100%
+            135deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.95) 28%,
+            rgba(232, 237, 243, 0.55) 28.1%,
+            rgba(248, 250, 252, 0.2) 55%,
+            rgba(226, 232, 240, 0.55) 55.1%,
+            rgba(241, 245, 249, 0.15) 100%
         ),
         linear-gradient(
-            180deg,
-            rgba(155, 20, 45, 0.48) 0%,
-            rgba(130, 16, 37, 0.34) 3.4%,
-            rgba(95, 12, 28, 0.20) 6.8%,
-            rgba(58, 8, 17, 0.09) 10.1%,
-            rgba(26, 4, 10, 0.03) 12.8%,
-            rgba(8, 8, 9, 0) 15%
+            45deg,
+            rgba(226, 232, 240, 0.45) 0%,
+            rgba(248, 250, 252, 0.1) 35%,
+            rgba(255, 255, 255, 0.7) 35.1%,
+            rgba(241, 245, 249, 0.2) 70%,
+            rgba(226, 232, 240, 0.55) 70.1%,
+            rgba(244, 246, 249, 0.9) 100%
         );
-    background-position: center top;
+    background-position: center center;
     background-repeat: no-repeat;
     transform: translateZ(0);
-    color: white;
+    color: #0f172a;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
@@ -44,10 +44,10 @@ h1 {
     position: relative;
     z-index: 1;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-    font-weight: normal;
+    font-weight: 600;
     letter-spacing: 0;
     font-size: 25px;
-    color: white;
+    color: #0f172a;
 }
 
 a {
@@ -59,39 +59,59 @@ hr {
     margin-left: auto;
     margin-right: auto;
     border: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
+    height: 2px;
+    background: linear-gradient(to right, transparent, #0038ff, #111827, #e50914, transparent);
 }
 
 #msgs::after {
     content: "";
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: 56%;
     left: 50%;
-    width: 380px;
-    height: 380px;
-    margin-top: 37px;
-    margin-left: -190px;
-    z-index: -1;
+    width: 310px;
+    height: 426px;
+    margin-top: -213px;
+    margin-left: -155px;
+    z-index: 0;
     pointer-events: none;
-    background:
-        url("GoldHEN.svg") center no-repeat,
-        radial-gradient(circle closest-side,
-            rgba(108, 23, 42, 1.000) 0%,
-            rgba(108, 23, 42, 0.968) 10%,
-            rgba(108, 23, 42, 0.876) 20%,
-            rgba(108, 23, 42, 0.739) 30%,
-            rgba(108, 23, 42, 0.578) 40%,
-            rgba(108, 23, 42, 0.414) 50%,
-            rgba(108, 23, 42, 0.265) 60%,
-            rgba(108, 23, 42, 0.146) 70%,
-            rgba(108, 23, 42, 0.062) 80%,
-            rgba(108, 23, 42, 0.015) 90%,
-            rgba(108, 23, 42, 0.000) 100%);
+    background: url("tanin-logo.png") center center / contain no-repeat;
 }
 
-@media (orientation: portrait) {
-    body {
-        background-size: 100% 100%, 100% 780px;
-    }
+.tanin-footer {
+    position: fixed;
+    left: 36px;
+    right: 36px;
+    bottom: 24px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+.tanin-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 52px;
+    font-weight: 700;
+    color: #0f1b2d;
+    letter-spacing: 0.6px;
+}
+
+.tanin-icon {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #0f1b2d;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tanin-icon svg {
+    width: 44px;
+    height: 44px;
 }

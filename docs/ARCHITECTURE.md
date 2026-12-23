@@ -38,7 +38,7 @@
 
 ### Root Entry (`/` — `index.html`, `style.css`)
 - Presents the top-level firmware selector and links to each sub-host.
-- Hosts shared visual tokens (`style.css`) and static background image (`img.png`).
+- Hosts shared visual tokens (`style.css`) and lightweight vector-rendered logo (`tanin-logo.png`).
 
 ### Multi-FW Auto-Host (`g2all/`)
 - Inspects `navigator.userAgent` with `/PlayStation 4[ /]([\d.]+)/i`.
@@ -95,7 +95,7 @@ p4jb/
 ├── README.md                  # Quick steps & firmware list
 ├── index.html                 # Root firmware & host selection menu
 ├── style.css                  # Shared global stylesheet
-├── img.png                    # Shared static background image (lossless PNG)
+├── tanin-logo.png             # Shared lightweight transparent vector-rendered logo
 ├── docs/                      # Project documentation suite (10 files)
 ├── 505/                       # PS4 5.05 Host v2.5 (exploit.js, cache.html, cache.manifest, *.bin)
 ├── 672goldhen/                # PS4 6.72 Auto GoldHEN host (jb.js, cache.manifest, goldhen)
