@@ -1,5 +1,5 @@
 html {
-    background-color: #f4f6f9;
+    background-color: #dce2ea;
     color: #0f172a;
     text-align: center;
     overflow: hidden;
@@ -13,25 +13,25 @@ body {
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #f4f6f9;
+    background-color: #dce2ea;
     background-image:
         linear-gradient(
             135deg,
-            rgba(255, 255, 255, 0.95) 0%,
-            rgba(255, 255, 255, 0.95) 28%,
-            rgba(232, 237, 243, 0.55) 28.1%,
-            rgba(248, 250, 252, 0.2) 55%,
-            rgba(226, 232, 240, 0.55) 55.1%,
-            rgba(241, 245, 249, 0.15) 100%
+            rgba(232, 237, 243, 0.9) 0%,
+            rgba(232, 237, 243, 0.9) 28%,
+            rgba(203, 213, 225, 0.6) 28.1%,
+            rgba(220, 226, 234, 0.25) 55%,
+            rgba(195, 206, 220, 0.6) 55.1%,
+            rgba(212, 220, 230, 0.2) 100%
         ),
         linear-gradient(
             45deg,
-            rgba(226, 232, 240, 0.45) 0%,
-            rgba(248, 250, 252, 0.1) 35%,
-            rgba(255, 255, 255, 0.7) 35.1%,
-            rgba(241, 245, 249, 0.2) 70%,
-            rgba(226, 232, 240, 0.55) 70.1%,
-            rgba(244, 246, 249, 0.9) 100%
+            rgba(195, 206, 220, 0.5) 0%,
+            rgba(220, 226, 234, 0.15) 35%,
+            rgba(232, 237, 243, 0.72) 35.1%,
+            rgba(212, 220, 230, 0.25) 70%,
+            rgba(195, 206, 220, 0.6) 70.1%,
+            rgba(218, 225, 234, 0.9) 100%
         );
     background-position: center center;
     background-repeat: no-repeat;
