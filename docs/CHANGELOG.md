@@ -10,6 +10,7 @@ All notable changes to `p4jb` will be documented in this file.
 - Configured production deployment target `https://github.com/taninbabol1/taninbabol1.github.io` (live at `https://taninbabol1.github.io/`) and updated project documentation for multi-maintainer handoff.
 
 ### Changed
+- Localized status messages across all host pages (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `g2all/`, `restore/`) to Persian (`لطفا صبر کنید`, `عملیات موفقیت آمیز بود.`, `دستگاه کپی خور شده هست.`, `عملیات شکست خورد ، لطفا کنسول خود را خاموش و روشن کنید.`) and bumped offline manifests (`# static-bg v3` / `v4`).
 - Unified the lightweight TANIN visual theme across all 20 HTML host pages (fixing `wobkot` out-of-memory crashes on PS4):
   - Replaced heavy full-screen `img.png` (`2720x1530` ≈ `16.6 MB` decoded RAM) with a pure-CSS light geometric background (`#f4f6f9`), transparent vector-rendered `tanin-logo.png` (`310x425`, `11.4 KB`, rendered at 300 DPI from `tanin logo 17.ai`), and large fixed `.tanin-footer` (`01132365317` / `taninbabol`).
   - Applied the shared background, dark text (`#0f172a`), amber/slate overrides for legacy inline `yellow`/`white` tags, and footer across root `style.css`, `g2all/style.css`, and all 20 HTML pages; updated legacy manifests to `# static-bg v2` and `g2all/` manifests to `# static-bg v3`.
