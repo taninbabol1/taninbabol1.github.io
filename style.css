@@ -64,6 +64,11 @@ h1 {
     color: #0f172a;
 }
 
+#msgs,
+#msgs2 {
+    direction: rtl;
+}
+
 h1[style*="color: yellow"],
 font[color="yellow"] {
     color: #b45309 !important;

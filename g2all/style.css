@@ -63,6 +63,10 @@ hr {
     background: linear-gradient(to right, transparent, #0038ff, #111827, #e50914, transparent);
 }
 
+#msgs {
+    direction: rtl;
+}
+
 #msgs::after {
     content: "";
     position: fixed;
