@@ -83,14 +83,11 @@ Users either rely on public third-party hosts (such as `gamerhack.github.io` or 
   - `#msgs` updates on hover and resets on mouseout.
 
 ### Feature 2 — Auto-Detecting Multi-Firmware GoldHEN Host (`g2all/`)
-- **Purpose:** Detects the console's PS4 firmware version from `navigator.userAgent`, installs the matching firmware family's offline AppCache, and executes the appropriate exploit chain to load `goldhen_2.4b18.14.bin`.
+- **Purpose:** Detects the console's PS4 firmware version from `navigator.userAgent`, installs the matching firmware family's offline AppCache, and executes the appropriate exploit chain to load `goldhen_2.4b19.3.bin`.
 - **Supported Firmware Ranges (Baseline):**
   - `5.05`, `5.07` → `cache505.html` / `505/exploit.js`
   - `7.00`–`8.52` → `cache700.html` / `700/alert.js` (PSFree + Lapse + kpatch)
-  - `9.00`–`9.60` → `cache900.html` / `900/alert.js` (PSFree + Lapse + kpatch)
-  - `10.00`–`11.02` → `cachecss.html` / `css/main.js` (Lapse or Poops chain + patches)
-  - `11.50`–`11.52` → `cacheslopkit.html` / `slopkit/chain_lapse.js`
-  - `12.00`–`14.02` → `cacheslopkit.html` / `slopkit/jb.js`
+  - `9.00`–`14.02` → `cachewobkot.html` / `wobkot/main.js` (unified wobkot chain)
 - **Edge Cases:**
   - Non-PS4 browser visits → displays `"Only for PS4 with Firmware 5.05 and 7.00 to 14.02"`.
   - Unsupported PS4 firmware → displays `"Unsupported Firmware: <version>"` in red.

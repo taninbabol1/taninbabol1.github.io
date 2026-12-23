@@ -1,12 +1,10 @@
 CACHE MANIFEST
-# bg-video v6
+# static-bg v2
 
 CACHE: 
+../tanin-logo.png
 ../style.css
-../bg-video.js
-../public/assets/aistudio/tanin-bg.gif
-../public/assets/aistudio/tanin-poster.jpg
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.3.bin
 index.html
 int64.js
 kexploit.js

@@ -2,7 +2,7 @@
 <html>
 <head>
 <title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by TANIN</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <script>
@@ -26,12 +26,8 @@ if (!isPS4) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
             window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            window.location.replace("cache900.html");
-        } else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            window.location.replace("cachecss.html");
-        } else if (fwNum >= 11.50 && fwNum <= 14.02) {
-            window.location.replace("cacheslopkit.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
         } else {
             document.addEventListener("DOMContentLoaded", () => {
                 msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
@@ -51,35 +47,9 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
-        else if (fwNum >= 9.00 && fwNum <= 9.60) {
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
             var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "900/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            var script = document.createElement('script');
-            script.src = "css/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    doJb();
-                }, 500);
-            };
-            document.head.appendChild(script);
-        }
-        else if (fwNum == 11.50 || fwNum == 11.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/chain_lapse.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 12.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/jb.js";
+            script.src = "wobkot/main.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
@@ -89,7 +59,10 @@ if (!isPS4) {
 <h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by TANIN</h1>
 <hr>
 <br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 400px;">Loading GoldHEN v2.4b18.14... Please Wait</h1>
-<script src="../bg-video.js"></script>
+<h1 id=msgs style="font-size: 30px;margin-top: 40px;margin-bottom: 455px;">Loading GoldHEN v2.4b19.3... Please Wait</h1>
+<div class="tanin-footer" dir="ltr">
+  <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></span>01132365317</span>
+  <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>taninbabol</span>
+</div>
 </body>
 </html>

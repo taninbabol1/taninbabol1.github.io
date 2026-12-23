@@ -35,7 +35,7 @@ flowchart LR
 
 1. User connects PS4 to the internet and navigates to the host URL (e.g., `/` → selects `GoldHEN Multi FW`).
 2. `g2all/index.html` checks `navigator.userAgent` for `PlayStation 4[ /]([\d.]+)` and checks `window.applicationCache.status`.
-3. Because the host is not yet cached (`status == '0'`), the page calls `window.location.replace(...)` to the firmware-matched cache installer (`cache505.html`, `cache700.html`, `cache900.html`, `cachecss.html`, or `cacheslopkit.html`), or `cache.html` in single-firmware hosts.
+3. Because the host is not yet cached (`status == '0'`), the page calls `window.location.replace(...)` to the firmware-matched cache installer (`cache505.html`, `cache700.html`, or `cachewobkot.html`), or `cache.html` in single-firmware hosts.
 4. `applicationCache` fires `progress` events; `#msgs` updates with `"Installing Offline Cache: X%"`.
 5. Once all manifest assets are stored, `oncached` (or `onupdateready`) fires.
 6. `#msgs` updates to `"Cache Installed Successfully ✔"`, then after `1500ms` changes to `"Now Close And Re-Open Your Browser ..."`.
@@ -56,14 +56,11 @@ flowchart LR
 4. Based on `fwNum`, the router dynamically injects the corresponding exploit script into `<head>`:
    - `5.05` / `5.07` → `505/exploit.js`
    - `7.00`–`8.52` → `700/alert.js` (`type="module"`)
-   - `9.00`–`9.60` → `900/alert.js` (`type="module"`)
-   - `10.00`–`11.02` → `css/main.js` (calls `doJb()` after `500ms`)
-   - `11.50`–`11.52` → `slopkit/chain_lapse.js` (`type="module"`)
-   - `12.00`–`14.02` → `slopkit/jb.js` (`type="module"`)
-5. Exploit runs kernel jailbreak and loads `goldhen_2.4b18.14.bin`.
+   - `9.00`–`14.02` → `wobkot/main.js` (classic script, unified wobkot chain)
+5. Exploit runs kernel jailbreak and loads `goldhen_2.4b19.3.bin`.
 
-- **Loading State:** `#msgs` displays `"Loading GoldHEN v2.4b18.14... Please Wait"`.
-- **Success:** `#msgs` updates to `"GoldHEN v2.4b18.14 Loaded ..."` (or `"GoldHEN is Already Loaded ..."` if `setuid(0)` succeeds in `css/main.js`).
+- **Loading State:** `#msgs` displays `"Loading GoldHEN v2.4b19.3... Please Wait"`.
+- **Success:** `#msgs` updates to `"GoldHEN v2.4b19.3 Loaded ..."` (or `"GoldHEN is Already Loaded ..."` if already loaded).
 - **Error States:**
   - Non-PS4 browser: `"Only for PS4 with Firmware 5.05 and 7.00 to 14.02"`.
   - Unsupported PS4 FW (e.g., `6.72` or gap versions): `"Unsupported Firmware: <version>"` (version in red).
