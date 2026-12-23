@@ -38,12 +38,12 @@
 
 ### Root Entry (`/` — `index.html`, `style.css`)
 - Presents the top-level firmware selector and links to each sub-host.
-- Hosts shared visual tokens (`style.css`), background video loader (`bg-video.js`), and crypto donation QR assets (`btc.jpg`, `eth.jpg`).
+- Hosts shared visual tokens (`style.css`) and static background image (`img.png`).
 
 ### Multi-FW Auto-Host (`g2all/`)
 - Inspects `navigator.userAgent` with `/PlayStation 4[ /]([\d.]+)/i`.
 - Routes uncached clients (`window.applicationCache.status == '0'`) to a firmware-family cache installer (`cache505.html`, `cache700.html`, `cachewobkot.html`).
-- Routes cached clients to the matching exploit entrypoint (`505/exploit.js`, `700/alert.js`, or `wobkot/main.js`) and loads `g2all/goldhen_2.4b19.bin`.
+- Routes cached clients to the matching exploit entrypoint (`505/exploit.js`, `700/alert.js`, or `wobkot/main.js`) and loads `g2all/goldhen_2.4b19.3.bin`.
 
 ### Dedicated Legacy Hosts (`505/`, `672goldhen/`, `672/`, `900goldhen/`, `900v3/`)
 - Single-firmware hosts supporting either automatic GoldHEN (`672goldhen/`, `900goldhen/`) or full interactive payload dashboards (`505/`, `672/`, `900v3/`).
@@ -95,8 +95,7 @@ p4jb/
 ├── README.md                  # Quick steps & firmware list
 ├── index.html                 # Root firmware & host selection menu
 ├── style.css                  # Shared global stylesheet
-├── bg-video.js                # Shared background video injector
-├── btc.jpg / eth.jpg          # Crypto donation QR images
+├── img.png                    # Shared static background image (lossless PNG)
 ├── docs/                      # Project documentation suite (10 files)
 ├── 505/                       # PS4 5.05 Host v2.5 (exploit.js, cache.html, cache.manifest, *.bin)
 ├── 672goldhen/                # PS4 6.72 Auto GoldHEN host (jb.js, cache.manifest, goldhen)
@@ -107,7 +106,7 @@ p4jb/
 │   ├── index.html             # UA parser & firmware router
 │   ├── cache*.html            # Per-family cache installers
 │   ├── *.manifest             # Per-family AppCache manifests
-│   ├── goldhen_2.4b19.bin     # Shared GoldHEN binary
+│   ├── goldhen_2.4b19.3.bin   # Shared GoldHEN binary
 │   ├── GoldHEN.svg / style.css # Upstream g2all visual assets (kept for sync parity; pages load ../style.css)
 │   ├── 505/                   # 5.05 exploit.js
 │   ├── 700/                   # PSFree + Lapse (7.00-8.52) + kpatch/*.elf
@@ -121,7 +120,7 @@ p4jb/
 
 - **Offline Self-Containment:** Every file loaded during offline jailbreak execution (HTML, CSS, JS, images, `.bin`, `.elf`) must reside in the repository and be declared in the corresponding `*.manifest`.
 - **No External Runtime Dependencies:** Do not import external CDNs, Google Fonts, or remote JS libraries into cached exploit pages.
-- **Relative Paths Only:** Sub-hosts reference root assets via `../style.css` and `../bg-video.js` (or `../../style.css` and `../../bg-video.js` inside `restore/<fw>/`) so the site works both at domain root and under a GitHub Pages repository subpath (`/p4jb/`).
+- **Relative Paths Only:** Sub-hosts reference root assets via `../style.css` (or `../../style.css` inside `restore/<fw>/`) so the site works both at domain root and under a GitHub Pages repository subpath (`/p4jb/`).
 - **Upstream Isolation Rule:** Keep personal customizations decoupled from low-level exploit engines whenever possible to avoid merge conflicts with `upstream-main`.
 
 ---

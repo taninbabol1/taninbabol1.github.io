@@ -10,6 +10,10 @@ All notable changes to `p4jb` will be documented in this file.
 - Configured production deployment target `https://github.com/taninbabol1/taninbabol1.github.io` (live at `https://taninbabol1.github.io/`) and updated project documentation for multi-maintainer handoff.
 
 ### Changed
+- Synced `wip/debug-wobkot-bg-v9` with upstream `GamerHack/GamerHack.github.io` (`upstream/main` @ `4faab22`, GoldHEN `v2.4b19.3`) and replaced the video/GIF background system with a pure static background image:
+  - Updated GoldHEN across `505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, and `g2all/` from `v2.4b19` to `v2.4b19.3` (`goldhen_2.4b19.3.bin`) while keeping `TANIN` branding and the removed donations section in `index.html`.
+  - Removed `bg-video.js`, `public/assets/aistudio/*`, all `<script src="...bg-video.js">` tags across all 20 HTML pages, and all `#p4jb-bg-*` CSS rules.
+  - Added lossless `img.png` (`1024x576`, `120 KB`) as the pure `html` background in `style.css` (no dark scrim) and updated all 8 `*.manifest` files to `# static-bg v1` caching `../img.png` and `../style.css`.
 - Updated background media assets (`public/assets/aistudio/`) with the revised corporate motion-graphics TANIN video and poster, and bumped all 8 `*.manifest` files to `# bg-video v9`:
   - Audio-stripped `tanin-bg.webm` (`1920x1080` VP9, `10.01s`, `471 KB`), audio-stripped `tanin-bg.mp4` (`1280x720` H.264 Main L3.1 `+faststart`, `10.00s`, `580 KB`), `tanin-poster.jpg` (`1280x720` JPEG, `57 KB`), and full 10s offline loop `tanin-bg.gif` (`560x315`, `5 fps`, `50 frames`, `64 colors`, `1.8 MB`).
 - Replaced background video and image assets across all 20 HTML host pages with the new white geometric TANIN branding media and bumped all 8 `*.manifest` files to `# bg-video v8`:

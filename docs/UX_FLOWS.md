@@ -57,10 +57,10 @@ flowchart LR
    - `5.05` / `5.07` → `505/exploit.js`
    - `7.00`–`8.52` → `700/alert.js` (`type="module"`)
    - `9.00`–`14.02` → `wobkot/main.js` (classic script, unified wobkot chain)
-5. Exploit runs kernel jailbreak and loads `goldhen_2.4b19.bin`.
+5. Exploit runs kernel jailbreak and loads `goldhen_2.4b19.3.bin`.
 
-- **Loading State:** `#msgs` displays `"Loading GoldHEN v2.4b19... Please Wait"`.
-- **Success:** `#msgs` updates to `"GoldHEN v2.4b19 Loaded ..."` (or `"GoldHEN is Already Loaded ..."` if already loaded).
+- **Loading State:** `#msgs` displays `"Loading GoldHEN v2.4b19.3... Please Wait"`.
+- **Success:** `#msgs` updates to `"GoldHEN v2.4b19.3 Loaded ..."` (or `"GoldHEN is Already Loaded ..."` if already loaded).
 - **Error States:**
   - Non-PS4 browser: `"Only for PS4 with Firmware 5.05 and 7.00 to 14.02"`.
   - Unsupported PS4 FW (e.g., `6.72` or gap versions): `"Unsupported Firmware: <version>"` (version in red).

@@ -83,7 +83,7 @@ Users either rely on public third-party hosts (such as `gamerhack.github.io` or 
   - `#msgs` updates on hover and resets on mouseout.
 
 ### Feature 2 — Auto-Detecting Multi-Firmware GoldHEN Host (`g2all/`)
-- **Purpose:** Detects the console's PS4 firmware version from `navigator.userAgent`, installs the matching firmware family's offline AppCache, and executes the appropriate exploit chain to load `goldhen_2.4b19.bin`.
+- **Purpose:** Detects the console's PS4 firmware version from `navigator.userAgent`, installs the matching firmware family's offline AppCache, and executes the appropriate exploit chain to load `goldhen_2.4b19.3.bin`.
 - **Supported Firmware Ranges (Baseline):**
   - `5.05`, `5.07` → `cache505.html` / `505/exploit.js`
   - `7.00`–`8.52` → `cache700.html` / `700/alert.js` (PSFree + Lapse + kpatch)

@@ -9,7 +9,7 @@
 - **Style:** Dark, high-contrast, TV-centric console utility interface.
 - **Mood:** Technical, direct, retro-console dashboard designed for viewing from a couch on a television screen via the PS4 browser.
 - **Design Principles:**
-  - High contrast white text with dark drop shadows over a looping full-screen animated background (`public/assets/aistudio/tanin-bg.webm` VP9 + `public/assets/aistudio/tanin-bg.mp4` H.264 online video, `public/assets/aistudio/tanin-bg.gif` offline AppCache fallback, and `public/assets/aistudio/tanin-poster.jpg` poster, with solid dark `#0a0c12` fallback and a darkened scrim `.p4jb-bg-scrim` at `rgba(10, 12, 18, 0.55)` for readability over the white geometric branding).
+  - High contrast white text with dark drop shadows over a pure static full-screen background image (`img.png`, lossless `1024x576` PNG, with solid `#ffffff` fallback and no overlay/scrim).
   - Large, uniform rectangular hit targets optimized for DualShock 4 analog-stick cursor navigation.
   - Zero external font or icon network dependencies so the entire UI renders identically offline.
   - Immediate single-line status feedback (`#msgs`) on button hover and exploit progress.
@@ -20,7 +20,7 @@
 
 - **Current Baseline Name:** `PS4 Exploit Host by GamerHack` (to be updated when `p4jb` custom branding is applied).
 - **Logo / Imagery:**
-  - `public/assets/aistudio/tanin-bg.webm` (1080p VP9, 10s loop, audio-stripped, `~471 KB`), `public/assets/aistudio/tanin-bg.mp4` (720p H.264 Main L3.1 `+faststart`, 10s loop, audio-stripped, `~580 KB` for online Safari/PS4 WebKit), `public/assets/aistudio/tanin-bg.gif` (`560x315`, 50-frame / 5 fps / 64-color 10s optimized animated GIF, `~1.8 MB`, cached in AppCache for offline PS4 playback), and `public/assets/aistudio/tanin-poster.jpg` (720p JPEG poster, `~57 KB`) — Full-viewport fixed looping background layer injected across root and all 20 HTML host pages via `bg-video.js` and `style.css` (`#p4jb-bg-layer`, `#p4jb-bg-video`, `.p4jb-bg-scrim` at `rgba(10, 12, 18, 0.55)`), featuring hybrid online `<video>` / offline GIF fallback (`navigator.onLine`, `error`, and 2.5s readiness watchdog), `visibilitychange` pause/resume, and `prefers-reduced-motion` support.
+  - `img.png` (`1024x576`, lossless PNG, `~120 KB`) — Pure static full-viewport background image applied via `style.css` (`html { background-image: url('img.png'); }`) across root and all host pages (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `g2all/`, `restore/`), cached offline in all 8 `*.manifest` files.
   - `btc.jpg`, `eth.jpg` — `150px × 150px` QR code images inside `#crypto` on `index.html`.
 - **Brand Voice:** Concise, imperative, console-status messaging (e.g., `"Select Your Firmware"`, `"Loading GoldHEN v2.4b18.14... Please Wait"`, `"Cache Installed Successfully ✔"`).
 
@@ -32,7 +32,7 @@ All color tokens below are extracted directly from `style.css` and inline HTML a
 
 | Role | Value | Usage |
 | :--- | :--- | :--- |
-| **Background Fallback** | `#0a0c12` | `html` and `#p4jb-bg-layer` solid fallback color beneath `tanin-poster.jpg` and the background video |
+| **Background Fallback** | `#ffffff` | `html` solid fallback color beneath `img.png` |
 | **Primary Button** | `#003263` | Default `.btn` fill (deep navy blue) |
 | **Primary Button Hover** | `#0069d9` | `.btn:hover` fill (bright blue) |
 | **Multi-FW Highlight Button** | `#b8860b` | `.btn-multi` fill (dark goldenrod for `GoldHEN Multi FW`) |

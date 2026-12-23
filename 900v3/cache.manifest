@@ -1,11 +1,9 @@
 CACHE MANIFEST
-# bg-video v9
+# static-bg v1
 
 CACHE: 
+../img.png
 ../style.css
-../bg-video.js
-../public/assets/aistudio/tanin-bg.gif
-../public/assets/aistudio/tanin-poster.jpg
 app2usb.bin
 backup.bin
 disable-aslr.bin
@@ -29,7 +27,7 @@ fan-threshold75.bin
 frontend.js
 ftp.bin
 goldhen_2.3.bin
-goldhen_2.4b19.bin
+goldhen_2.4b19.3.bin
 history-blocker.bin
 index.html
 int64.js

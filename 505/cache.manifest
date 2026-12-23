@@ -1,10 +1,8 @@
 CACHE MANIFEST
-# bg-video v9
+# static-bg v1
 
+../img.png
 ../style.css
-../bg-video.js
-../public/assets/aistudio/tanin-bg.gif
-../public/assets/aistudio/tanin-poster.jpg
 app2usb.bin
 arabic-guy100.bin
 arabic-guy127.bin
@@ -23,7 +21,7 @@ fan-threshold70.bin
 fan-threshold75.bin
 ftp.bin
 goldhen_2.3_505.bin
-goldhen_2.4b19.bin
+goldhen_2.4b19.3.bin
 index.html
 kernel-dumper.bin
 Lamance-v0.9-1.38.bin
