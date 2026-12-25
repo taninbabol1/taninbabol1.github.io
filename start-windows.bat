@@ -24,11 +24,14 @@ if %errorlevel%==0 (
     goto :end
 )
 
+where powershell >nul 2>nul
+if %errorlevel%==0 (
+    powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\server.ps1"
+    goto :end
+)
+
 echo.
-echo [!] Neither Node.js (v22+) nor Python 3 was found.
-echo     Install Python 3 from https://www.python.org/downloads/
-echo     (Check "Add Python to PATH" during installation)
-echo     or Node.js LTS from https://nodejs.org/
+echo [!] Could not start local server (Node.js, Python 3, or PowerShell not found).
 echo.
 
 :end

@@ -21,8 +21,8 @@ Because `g2all/` uses `<script type="module">` and payload loaders use `XMLHttpR
 
 ### Requirements
 - **Recommended Launchers (auto-selects free port `8080..8099` and prints the LAN `PS4 URL`):**
-  - Windows: `start-windows.bat` (runs `node server.ts` on Node `>= 22`, otherwise falls back to `server.py`).
-  - Linux: `./start-linux.sh` (runs `node server.ts` on Node `>= 22`, otherwise falls back to `server.py`).
+  - Windows: `start-windows.bat` (runs `node server.ts` on Node `>= 22`, falls back to `server.py`, or zero-install built-in PowerShell `scripts/server.ps1`).
+  - Linux: `./start-linux.sh` (runs `node server.ts` on Node `>= 22`, falls back to `server.py`, or offers automatic `python3` installation).
   - Android (Termux + Termux:Widget): `scripts/setup-termux.sh` (clones repo and creates 1-tap `Start-PS4-Host` and `Update-PS4-Host` shortcuts).
   - iPhone (`a-Shell`) or Python-only hosts: `python3 server.py` (zero-dependency stdlib server with matching MIME types and `Cache-Control`).
 - **Node CLI:** Run `npm run dev` / `npm start` (executes `node server.ts`, defaulting to first free port in `8080..8099`, overridable via `PORT`/`HOST`).
