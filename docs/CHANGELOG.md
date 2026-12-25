@@ -7,6 +7,11 @@ All notable changes to `p4jb` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Added cross-platform 1–2 click local host launchers and offline setup guide (no changes to PS4 host HTML/CSS/JS/manifest files):
+  - Upgraded `server.ts` with automatic free-port selection (`8080..8099` when `PORT` is unset) and clear LAN `PS4 URL` startup banner.
+  - Added zero-dependency `server.py` (matching MIME types, `Cache-Control`, auto-port, and offline LAN IP detection) for iPhone (`a-Shell`), Android (`Termux`), Windows, and Linux.
+  - Added `start-windows.bat`, `start-linux.sh`, and `scripts/setup-termux.sh` (1-tap `Start-PS4-Host` / `Update-PS4-Host` Termux:Widget shortcuts).
+  - Rewrote `README.md` with concise Persian setup guides for Online, Windows, Linux, Android, and iPhone, and updated `docs/ENVIRONMENT.md`.
 - Configured production deployment target `https://github.com/taninbabol1/taninbabol1.github.io` (live at `https://taninbabol1.github.io/`) and updated project documentation for multi-maintainer handoff.
 
 ### Changed

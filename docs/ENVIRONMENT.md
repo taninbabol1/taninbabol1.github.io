@@ -20,7 +20,12 @@
 Because `g2all/` uses `<script type="module">` and payload loaders use `XMLHttpRequest` / `fetch()`, opening `index.html` via `file://` will fail due to browser CORS restrictions. Always serve via HTTP.
 
 ### Requirements
-- Run `npm run dev` (executes `node server.ts` on port `3000`, configurable via `PORT`/`HOST`) or any static HTTP server on LAN (e.g., `python -m http.server 8080`, `npx http-server`, Nginx, Caddy).
+- **Recommended Launchers (auto-selects free port `8080..8099` and prints the LAN `PS4 URL`):**
+  - Windows: `start-windows.bat` (runs `node server.ts` on Node `>= 22`, otherwise falls back to `server.py`).
+  - Linux: `./start-linux.sh` (runs `node server.ts` on Node `>= 22`, otherwise falls back to `server.py`).
+  - Android (Termux + Termux:Widget): `scripts/setup-termux.sh` (clones repo and creates 1-tap `Start-PS4-Host` and `Update-PS4-Host` shortcuts).
+  - iPhone (`a-Shell`) or Python-only hosts: `python3 server.py` (zero-dependency stdlib server with matching MIME types and `Cache-Control`).
+- **Node CLI:** Run `npm run dev` / `npm start` (executes `node server.ts`, defaulting to first free port in `8080..8099`, overridable via `PORT`/`HOST`).
 - **MIME Types:**
   - `.js` / `.mjs` → `application/javascript` or `text/javascript` (required for ES Modules).
   - `.manifest` → `text/cache-manifest` (recommended for strict AppCache testing on older WebKit browsers).
