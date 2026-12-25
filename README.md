@@ -42,20 +42,29 @@
 4. **بدون مودم:** می‌توانید **Hotspot گوشی** را (حتی بدون اینترنت سیم‌کارت) روشن کنید، PS4 را وصل کنید و `PS4 URL` چاپ‌شده را در PS4 بزنید.
 
 ### آیفون (iPhone — با `a-Shell`)
-1. برنامه رایگان **a-Shell** را از App Store نصب کنید.
-2. نصب اولیه (فقط یک‌بار):
+1. برنامه رایگان **a-Shell** (یا **a-Shell mini**) را از App Store نصب کنید.
+2. نصب اولیه (فقط یک‌بار — هر دستور را **جداگانه** بزنید؛ `a-Shell` دستورهای `git`، `unzip` و `&&` را پشتیبانی نمی‌کند):
    ```bash
-   git clone --depth 1 https://github.com/taninbabol1/taninbabol1.github.io.git p4jb
+   curl -L -o p4jb.zip https://github.com/taninbabol1/taninbabol1.github.io/archive/refs/heads/main.zip
    ```
-3. اجرای سرور:
    ```bash
-   cd p4jb && python3 server.py
+   python3 -m zipfile -e p4jb.zip .
    ```
-   *(در طول ۱–۲ دقیقه نصب کش روی PS4 صفحه آیفون روشن و اپ باز بماند؛ استفاده روی وای‌فای مشترک پیشنهاد می‌شود.)*
-4. **آپدیت:**
+3. اجرای تک‌دستوری سرور (بدون نیاز به `cd`):
    ```bash
-   cd p4jb && git pull
+   python3 taninbabol1.github.io-main/server.py
    ```
+   *(در طول ۱–۲ دقیقه نصب کش روی PS4 صفحه آیفون روشن و اپ `a-Shell` باز بماند. اگر از هات‌اسپات خود آیفون استفاده می‌کنید، آدرس `http://172.20.10.1:8080/` را در PS4 بزنید.)*
+4. **ساخت دکمه ۱‌کلیکی روی صفحه اصلی (Apple Shortcuts):**
+   - در برنامه **Shortcuts** روی **`+`** بزنید ← اکشن **`a-Shell: Execute Command`** را اضافه کنید ← گزینه **Open a-Shell** / **Show When Run** را روشن بگذارید ← نام بگذارید و **Add to Home Screen** بزنید:
+     - **`PS4 Host`** (اجرا):
+       ```text
+       python3 taninbabol1.github.io-main/server.py
+       ```
+     - **`Update PS4 Host`** (آپدیت ۱‌کلیکی):
+       ```text
+       python3 -c "import urllib.request,zipfile,shutil,os; urllib.request.urlretrieve('https://github.com/taninbabol1/taninbabol1.github.io/archive/refs/heads/main.zip','p4jb.zip'); shutil.rmtree('taninbabol1.github.io-main',ignore_errors=True); zipfile.ZipFile('p4jb.zip').extractall('.'); os.remove('p4jb.zip'); print('Updated OK!')"
+       ```
 
 ---
 
