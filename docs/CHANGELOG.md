@@ -10,6 +10,8 @@ All notable changes to `p4jb` will be documented in this file.
 - Configured production deployment target `https://github.com/taninbabol1/taninbabol1.github.io` (live at `https://taninbabol1.github.io/`) and updated project documentation for multi-maintainer handoff.
 
 ### Changed
+- Synced upstream `GamerHack/GamerHack.github.io` (`upstream/main` @ `d108ce5`) for `g2all/wobkot/` while preserving the unified `TANIN` theme and Persian RTL messages:
+  - Added `g2all/wobkot/lapse.js` and `g2all/wobkot/thread.js`, registered them in `g2all/wobkot.manifest` (`# static-bg v7`), updated `g2all/wobkot/main.js` (auto-creating hidden `#console` and deferring `main()`), and added `script.onload` calling `setTimeout(main, 100)` in `g2all/index.html`.
 - Removed top host-title `<h1>` headings and `<hr>` dividers across 19 HTML pages (keeping empty `#msgs` containers and hidden counters on `672goldhen/index.html` so hover/status scripts keep working), cleared `onmouseout` title resets, and bumped offline manifests (`# static-bg v4` / `v5`).
 - Localized status messages across all host pages (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `g2all/`, `restore/`) to Persian (`لطفا صبر کنید`, `عملیات موفقیت آمیز بود.`, `دستگاه کپی خور شده هست.`, `عملیات شکست خورد ، لطفا کنسول خود را خاموش و روشن کنید.`) and bumped offline manifests (`# static-bg v3` / `v4`).
 - Unified the lightweight TANIN visual theme across all 20 HTML host pages (fixing `wobkot` out-of-memory crashes on PS4):
