@@ -1,9 +1,66 @@
-# PS4 Exploit Host
-Firmwares: `5.05` `6.72` `7.XX` `8.XX` `9.XX` `10.XX` `11.XX` `12.XX` `13.XX` `14.00` `14.02`
+# PS4 Exploit Host (TANIN)
 
-## Steps:
+فریمورهای پشتیبانی‌شده: `5.05` `6.72` `7.XX` `8.XX` `9.XX` `10.XX` `11.XX` `12.XX` `13.XX` `14.00` `14.02`
 
-- In the console browser go to: https://taninbabol1.github.io/
-- Select the firmware of your console.
-- Immediately all content will be installed in the offline cache, once finished exit the browser and turn off the Internet.
-- Then go back to Access Browser and Enjoy.
+---
+
+## ۱. استفاده آنلاین (سریع‌ترین روش)
+
+1. در مرورگر PS4 این آدرس را باز کنید: `https://taninbabol1.github.io/`
+2. فریمور کنسول خود را انتخاب کنید.
+3. پس از پایان نصب آفلاین (`نصب آفلاین با موفقیت انجام شد`)، مرورگر را ببندید و اینترنت را قطع کنید.
+4. دوباره مرورگر PS4 را باز کنید و به‌صورت آفلاین استفاده کنید.
+
+---
+
+## ۲. اجرای لوکال با وای‌فای مشترک (بدون نیاز به اینترنت)
+
+> PS4 و دستگاه میزبان (کامپیوتر یا موبایل) باید به **یک وای‌فای یا هات‌اسپات مشترک** وصل باشند. اتصال به سرور لوکال فقط **بار اول** برای نصب کش آفلاین لازم است.
+
+### ویندوز (Windows)
+1. پروژه را دانلود/اکسترکت یا `git clone` کنید.
+2. روی **`start-windows.bat`** دابل‌کلیک کنید (اگر Node.js v22+ نصب باشد از `server.ts` وگرنه خودکار از Python 3 و `server.py` استفاده می‌کند).
+3. بار اول در پنجره **Windows Firewall** گزینه **Allow access (Private networks)** را بزنید.
+4. آدرس **`PS4 URL`** نمایش‌داده‌شده در ترمینال (مثلاً `http://192.168.1.10:8080/`) را در مرورگر PS4 وارد کنید.
+- **آپدیت:** دستور `git pull` (یا دانلود مجدد ZIP).
+
+### لینوکس (Linux)
+1. فایل **`start-linux.sh`** را اجرا کنید (دابل‌کلیک یا `./start-linux.sh`).
+2. اگر فایروال فعال است، یک‌بار پورت را باز کنید: `sudo ufw allow 8080/tcp`
+3. آدرس **`PS4 URL`** چاپ‌شده در ترمینال را در مرورگر PS4 وارد کنید.
+- **آپدیت:** دستور `git pull`.
+
+### اندروید (Android — دکمه ۱‌کلیکی + آپدیت خودکار)
+1. اپلیکیشن‌های **Termux** و **Termux:Widget** را از **F-Droid** نصب کنید *(نسخه گوگل‌پلی قدیمی است)*.
+2. برنامه **Termux** را باز کنید و فقط یک‌بار این دستور را بزنید:
+   ```bash
+   pkg update -y && pkg install -y curl && curl -fsSL https://raw.githubusercontent.com/taninbabol1/taninbabol1.github.io/main/scripts/setup-termux.sh | bash
+   ```
+3. ویجت **Termux:Widget** را به صفحه اصلی گوشی اضافه کنید. ۲ دکمه ساخته می‌شود:
+   - **`Start-PS4-Host`**: اجرای ۱‌کلیکی سرور و نمایش `PS4 URL`.
+   - **`Update-PS4-Host`**: آپدیت ۱‌کلیکی پروژه از گیت‌هاب.
+4. **بدون مودم:** می‌توانید **Hotspot گوشی** را (حتی بدون اینترنت سیم‌کارت) روشن کنید، PS4 را وصل کنید و `PS4 URL` چاپ‌شده را در PS4 بزنید.
+
+### آیفون (iPhone — با `a-Shell`)
+1. برنامه رایگان **a-Shell** را از App Store نصب کنید.
+2. نصب اولیه (فقط یک‌بار):
+   ```bash
+   git clone --depth 1 https://github.com/taninbabol1/taninbabol1.github.io.git p4jb
+   ```
+3. اجرای سرور:
+   ```bash
+   cd p4jb && python3 server.py
+   ```
+   *(در طول ۱–۲ دقیقه نصب کش روی PS4 صفحه آیفون روشن و اپ باز بماند؛ استفاده روی وای‌فای مشترک پیشنهاد می‌شود.)*
+4. **آپدیت:**
+   ```bash
+   cd p4jb && git pull
+   ```
+
+---
+
+## ۳. عیب‌یابی سریع
+
+1. **صفحه روی PS4 باز نمی‌شود:** فایروال ویندوز (`Private networks`) یا لینوکس (`sudo ufw allow 8080/tcp`) را چک کنید و از خاموش بودن VPN روی سیستم مطمئن شوید.
+2. **هر دو به وای‌فای وصل‌اند ولی ارتباط قطع است:** گزینه **AP Isolation / Client Isolation** را روی مودم خاموش کنید.
+3. **نسخه قدیمی نمایش داده می‌شود:** در مرورگر PS4 گزینه **Delete Cookies** و **Clear Website Data** را بزنید و دوباره آدرس را باز کنید.
