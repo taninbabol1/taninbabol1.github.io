@@ -1,9 +1,10 @@
 CACHE MANIFEST
-# Exlpo PS4 14.05 - offline-cache-rev-4
+# Exlpo PS4 14.05 - offline-cache-rev-4 - tanin-theme v2
 
 CACHE:
 index.html
 cache.html
+../tanin-logo.png
 f.ttf
 goldhen.bin
 main.js

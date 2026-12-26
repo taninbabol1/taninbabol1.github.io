@@ -1,9 +1,10 @@
 CACHE MANIFEST
-# Afterglow-Afunix PS4 14.04 - 23-12-2026
+# Afterglow-Afunix PS4 14.04 - 23-12-2026 - tanin-theme v2
 
 CACHE:
 ./
 index.html
+../tanin-logo.png
 payload.bin
 rpc_worker.js
 js/jb.js

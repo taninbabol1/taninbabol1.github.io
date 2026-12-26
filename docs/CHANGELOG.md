@@ -8,8 +8,7 @@ All notable changes to `p4jb` will be documented in this file.
 
 ### Added
 - Added isolated PS4 `14.04` and `14.05` GoldHEN hosts vendored from `KAR0218/KAR0218.github.io` (`main` @ `d0fc38b`) without modifying `g2all/wobkot/` or legacy firmware folders:
-  - Added `1404/` (`Afterglow-AfUnix` — `index.html`, `cache.html`, `Cache.manifest`, `payload.bin`, `rpc_worker.js`, `js/*`, `js/stages/*`) for PS4 `14.04` GoldHEN; updated `1404/cache.html` title/heading branding to `TANIN` while leaving exploit DOM, JS, and binaries untouched.
-  - Added `1405/` (`Exlpo` — `index.html`, `cache.html`, `Cache.manifest`, `f.ttf`, `goldhen.bin`, `main.js`, `rpc_worker.js`) for PS4 `14.05` GoldHEN; updated `1405/cache.html` title/heading branding to `TANIN` while leaving exploit DOM, JS, font trigger, and binary untouched.
+  - Added `1404/` (`Afterglow-AfUnix` — `index.html`, `cache.html`, `Cache.manifest`, `payload.bin`, `rpc_worker.js`, `js/*`, `js/stages/*`) for PS4 `14.04` GoldHEN and `1405/` (`Exlpo` — `index.html`, `cache.html`, `Cache.manifest`, `f.ttf`, `goldhen.bin`, `main.js`, `rpc_worker.js`) for PS4 `14.05` GoldHEN; applied the lightweight TANIN light theme (`#dce2ea` geometric gradient, `../tanin-logo.png`, `.tanin-footer`) and Persian RTL UI localization (keeping technical `X1408S-*` log lines LTR) across `1404/*.html` and `1405/*.html`, and registered `../tanin-logo.png` in both `Cache.manifest` files (`tanin-theme v2`) while leaving all exploit JS, DOM IDs, and binaries untouched.
   - Added `font/ttf` MIME type and static cache support for `.ttf` (`1405/f.ttf`) across `lib/static-server.ts`, `server.py`, and `scripts/server.ps1`.
   - Extended `tests/static-server.test.ts` with `.ttf` MIME/`Cache-Control` checks, `/1404/` and `/1405/` HTTP checks, and manifest integrity assertions for `1404/Cache.manifest` and `1405/Cache.manifest`.
 - Redesigned root `index.html` and `style.css` button layout into three structured rows (`.btn-row`):

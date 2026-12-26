@@ -24,7 +24,7 @@ Because `p4jb` runs purely client-side in the PS4 WebKit browser (where DevTools
 
 ### Strict Firmware Guard (`1404/index.html`)
 - **Trigger:** `navigator.userAgent` does not parse to exact PS4 firmware `14.04`.
-- **UI Message:** `"ONLY PLAYSTATION 4 FIRMWARE 14.04 IS SUPPORTED"` (hides spinner `#spin`, shows `#msg`).
+- **UI Message:** `"فقط برای PS4 با آپدیت 14.04"` (RTL, hides spinner `#spin`, shows `#msg`).
 - **Recovery:** Open from a PS4 running firmware `14.04`, or select the matching host from root `index.html`.
 
 ### Strict BCD Target Errors (`g2all/700/config.js`, `g2all/900/config.js`)
@@ -61,9 +61,9 @@ Because `p4jb` runs purely client-side in the PS4 WebKit browser (where DevTools
 - **Recovery:** Reboot the PS4 console (required after memory corruption / failed kernel state) and retry.
 
 ### Isolated Higher-FW Exploit Errors (`1404/`, `1405/`)
-- **`1404/index.html` (`loaderError`):** If ES module `./js/jb.js` fails to load (incomplete/corrupt AppCache), hides `#spin` and displays `"LOADER ERROR: js/jb.js COULD NOT BE LOADED"`. Recovery: clear browser data and reinstall cache via `1404/cache.html`.
-- **`1405/index.html` (`Exlpo` status & retry):** Logs step tags (`X1408S-*`) into `#log` and updates `#hdr-st`. On `X1408S-RETRY` / `X1408S-NOWIN`, resets progress bar to `0%`, displays `Retry...` / status `RETRY`, and tracks attempts in `sessionStorage.x1408s_try`. On `ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH`, marks status `FAIL` (red). Recovery: reload or reboot console.
-- **`1404/cache.html` & `1405/cache.html`:** On `applicationCache.error` when uncached (`UNCACHED`), displays `"Cache download failed — Check the host connection and reload this page"`; if already cached, falls back to existing cache (`"Using existing cache"`). Supports `?update=1` to force `applicationCache.update()`.
+- **`1404/index.html` (`loaderError`):** If ES module `./js/jb.js` fails to load (incomplete/corrupt AppCache), hides `#spin` and displays `"فایل کش ناقص است! حافظه مرورگر را پاک کرده و دوباره کش کنید."`. Recovery: clear browser data and reinstall cache via `1404/cache.html`.
+- **`1405/index.html` (`Exlpo` status & retry):** Logs technical `X1408S-*` step tags (LTR) into `#log` alongside Persian RTL status headers (`#hdr-st`: `آماده` / `لطفا صبر کنید...` / `تلاش مجدد...` / `عملیات شکست خورد` / `موفقیت‌آمیز`). Tracks attempts in `sessionStorage.x1408s_try`. Recovery: reload or reboot console.
+- **`1404/cache.html` & `1405/cache.html`:** Persian RTL cache installer; on `applicationCache.error` when uncached (`UNCACHED`), displays `"خطا در نصب آفلاین!"`; if already cached, falls back to existing cache (`"استفاده از کش ذخیره شده"`). Supports `?update=1` to force `applicationCache.update()`.
 
 ### Pass / Fail Tracking (`672goldhen/index.html`, `672/index.html`)
 - **Behavior:** `localStorage.passcount` and `localStorage.failcount` track exploit attempts and display `Pass = X | Fail = Y` in the page header.

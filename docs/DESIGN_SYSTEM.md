@@ -137,7 +137,7 @@ Pages use simple `display: block` / `display: none` section `<div>` containers t
 - **Submenus:** In-page view swapping (`display: none` / `display: block`) with a `Return` button at the bottom.
 - **Cross-Page Links:** Mix of `<button onclick="location.replace(...)">` (avoids adding entries to browser history on PS4) and `<a href="..."><button>...</button></a>`.
 - **Isolated Exploit Pages (`1404/`, `1405/`):**
-  - Intentionally keep their self-contained dark minimal CSS (`#000`/`#111`) instead of importing `../style.css` so WebKit heap layout and FontFace/DOM triggers remain identical to upstream `KAR0218` builds. Only `1404/cache.html` and `1405/cache.html` `<title>`/`<h1>` labels carry `TANIN` branding.
+  - Match the TANIN light visual theme (`#dce2ea` geometric gradient background, centered `../tanin-logo.png` watermark, `#0f172a` dark text, `#003263` / `#b8860b` accents, and `.tanin-footer` contact bar) via self-contained inline `<style>` blocks rather than linking `../style.css`, preserving all exploit DOM IDs, JS, and binaries untouched. Both `1404/Cache.manifest` and `1405/Cache.manifest` register `../tanin-logo.png` for offline caching.
 
 ---
 

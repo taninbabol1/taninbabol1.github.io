@@ -1,89 +1,153 @@
-<html lang="en" manifest="Cache.manifest">
+<html lang="fa" manifest="Cache.manifest">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TANIN Host Auto Exploit GoldHEN PS4 14.05 FW Cache</title>
+<title>نصب آفلاین PS4 ورژن 14.05 — TANIN</title>
 <style>
 html,body{
     margin:0;
     width:100%;
     height:100%;
-    background:#111;
-    color:#fff;
-    font-family:Arial,Helvetica,sans-serif;
+    background-color:#dce2ea;
+    background-image:
+        linear-gradient(135deg, rgba(232,237,243,0.9) 0%, rgba(232,237,243,0.9) 28%, rgba(203,213,225,0.6) 28.1%, rgba(220,226,234,0.25) 55%, rgba(195,206,220,0.6) 55.1%, rgba(212,220,230,0.2) 100%),
+        linear-gradient(45deg, rgba(195,206,220,0.5) 0%, rgba(220,226,234,0.15) 35%, rgba(232,237,243,0.72) 35.1%, rgba(212,220,230,0.25) 70%, rgba(195,206,220,0.6) 70.1%, rgba(218,225,234,0.9) 100%);
+    background-position:center center;
+    background-repeat:no-repeat;
+    color:#0f172a;
+    font-family:"Segoe UI",Arial,Helvetica,sans-serif;
     overflow:hidden;
 }
 body{
+    position:relative;
     display:flex;
     align-items:center;
     justify-content:center;
 }
+body::before{
+    content:"";
+    position:fixed;
+    top:56%;
+    left:50%;
+    width:310px;
+    height:426px;
+    margin-top:-213px;
+    margin-left:-155px;
+    z-index:0;
+    pointer-events:none;
+    background:url("../tanin-logo.png") center center / contain no-repeat;
+}
 #cache-box{
+    position:relative;
+    z-index:1;
     width:min(760px,88vw);
     text-align:center;
+    background:rgba(255,255,255,0.76);
+    border:1px solid rgba(15,23,42,0.12);
+    border-radius:12px;
+    padding:28px 32px;
 }
 h1{
     margin:0 0 8px;
-    font-size:clamp(15px,5vw,20px);
+    font-size:clamp(18px,5vw,24px);
     font-weight:800;
+    color:#0f172a;
 }
 #subtitle{
-    margin:0 0 28px;
-    color:#8f9198;
+    margin:0 0 22px;
+    color:#475569;
     font-weight:700;
 }
 #status{
     font-size:1.15rem;
     font-weight:800;
     margin-bottom:10px;
+    color:#0f172a;
 }
 #detail{
     min-height:20px;
-    color:#6f7076;
-    font-size:.9rem;
+    color:#475569;
+    font-size:.92rem;
 }
 .bar{
     width:100%;
     height:18px;
     margin-top:22px;
-    background:#242529;
-    border:1px solid #3b3c42;
+    background:rgba(15,23,42,0.1);
+    border:1px solid rgba(15,23,42,0.18);
     border-radius:999px;
     overflow:hidden;
 }
 #fill{
     width:0%;
     height:100%;
-    background:#2f78c4;
+    background:#b8860b;
     transition:width .15s linear;
 }
 #percent{
     margin-top:10px;
-    color:#9bbfe3;
+    color:#003263;
     font-weight:800;
 }
 #back{
-    margin-top:28px;
+    margin-top:24px;
     display:inline-block;
-    padding:12px 22px;
-    border-radius:10px;
-    border:1px solid #3c78ad;
-    background:#1c3852;
+    padding:11px 24px;
+    border-radius:4px;
+    border:none;
+    background:#003263;
     color:#fff;
-    font-weight:800;
+    font-weight:700;
     text-decoration:none;
 }
+#back:hover{
+    background:#0069d9;
+}
+.tanin-footer{
+    position:fixed;
+    left:36px;
+    right:36px;
+    bottom:24px;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    pointer-events:none;
+}
+.tanin-contact{
+    display:inline-flex;
+    align-items:center;
+    gap:16px;
+    font-size:52px;
+    font-weight:700;
+    color:#0f1b2d;
+    letter-spacing:0.6px;
+}
+.tanin-icon{
+    width:60px;
+    height:60px;
+    color:#0f1b2d;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+.tanin-icon svg{width:60px;height:60px;}
 </style>
 </head>
 <body>
-<div id="cache-box">
-    <h1>TANIN Host Auto Exploit GoldHEN 14.05</h1>
-    <p id="subtitle">Cache</p>
-    <div id="status">Preparing cache...</div>
+<div id="cache-box" dir="rtl">
+    <h1>نصب آفلاین PS4 ورژن 14.05</h1>
+    <p id="subtitle">نصب حافظه آفلاین (GoldHEN)</p>
+    <div id="status">در حال آماده‌سازی...</div>
     <div id="detail"></div>
-    <div class="bar"><div id="fill"></div></div>
-    <div id="percent">0%</div>
-    <a id="back" href="index.html">Back to Home</a>
+    <div class="bar" dir="ltr"><div id="fill"></div></div>
+    <div id="percent" dir="ltr">0%</div>
+    <a id="back" href="index.html">ورود به صفحه کپی‌خور</a>
+</div>
+<div class="tanin-footer" dir="ltr">
+  <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></span>01132365317</span>
+  <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>taninbabol</span>
 </div>
 
 <script>
@@ -106,66 +170,66 @@ h1{
     function finish(msg, info) {
         if (finished) return;
         finished = true;
-        setProgress(100, msg, info || "Opening Home PS4...");
+        setProgress(100, msg, info || "در حال انتقال به صفحه کپی‌خور...");
         window.setTimeout(function(){ window.location.replace("index.html"); }, 1000);
     }
 
     if (!app) {
-        setProgress(0, "Application Cache unavailable", "This browser does not support the host cache.");
+        setProgress(0, "کش آفلاین در دسترس نیست", "این مرورگر از کش آفلاین پشتیبانی نمی‌کند.");
         return;
     }
 
     app.addEventListener("checking", function(){
-        setProgress(0, "Checking cache...", "Checking the manifest version");
+        setProgress(0, "در حال بررسی کش...", "بررسی نسخه فایل‌های آفلاین");
     }, false);
 
     app.addEventListener("downloading", function(){
-        setProgress(0, "Caching files...", "Downloading required host files");
+        setProgress(0, "در حال دانلود فایل‌های آفلاین...", "لطفا صبر کنید");
     }, false);
 
     app.addEventListener("progress", function(e){
         var total = e.total || 0;
         var loaded = e.loaded || 0;
         var p = total ? Math.floor((loaded / total) * 100) : 0;
-        setProgress(p, "Caching: " + p + "%", loaded + " / " + total + " resources");
+        setProgress(p, "در حال نصب آفلاین: " + p + "%", loaded + " از " + total + " فایل");
     }, false);
 
     app.addEventListener("cached", function(){
-        finish("Cache complete — 100%", "All files are cached");
+        finish("نصب آفلاین با موفقیت انجام شد — 100%", "تمام فایل‌ها ذخیره شدند");
     }, false);
 
     app.addEventListener("updateready", function(){
         try { app.swapCache(); } catch (e) {}
-        finish("Cache update complete — 100%", "The new host version is ready");
+        finish("به‌روزرسانی آفلاین انجام شد — 100%", "نسخه جدید آماده است");
     }, false);
 
     app.addEventListener("noupdate", function(){
-        finish("cache is up to date — 100%", "No new version is available");
+        finish("کش آفلاین به‌روز است — 100%", "نسخه جدیدی وجود ندارد");
     }, false);
 
     app.addEventListener("error", function(){
         if (app.status !== app.UNCACHED) {
-            finish("Using existing cache", "Update unavailable; continuing with the saved version");
+            finish("استفاده از کش ذخیره شده", "به‌روزرسانی در دسترس نیست؛ ادامه با نسخه قبلی");
         } else {
-            setProgress(0, "Cache download failed", "Check the host connection and reload this page");
+            setProgress(0, "خطا در نصب آفلاین!", "اتصال اینترنت را بررسی و صفحه را رفرش کنید");
         }
     }, false);
 
     app.addEventListener("obsolete", function(){
-        setProgress(0, "Cache is obsolete", "Reload the host to create a fresh cache");
+        setProgress(0, "کش قدیمی شده است", "صفحه را رفرش کنید تا کش جدید ساخته شود");
     }, false);
 
     if (window.location.search.indexOf("update=1") !== -1) {
-        setProgress(0, "Updating cache...", "Checking for updated files");
+        setProgress(0, "در حال به‌روزرسانی کش...", "بررسی فایل‌های جدید");
         window.setTimeout(function(){
             try { app.update(); }
-            catch (e) { setProgress(0, "Cache update failed", String(e)); }
+            catch (e) { setProgress(0, "خطا در به‌روزرسانی کش", String(e)); }
         }, 300);
     } else if (app.status === app.IDLE) {
-        finish("cache is ready — 100%", "Using the saved host files");
+        finish("کش آفلاین آماده است — 100%", "استفاده از فایل‌های ذخیره شده");
     } else if (app.status === app.UPDATEREADY) {
         try { app.swapCache(); } catch (e) {}
-        finish("Cache update complete — 100%", "The new host version is ready");
+        finish("به‌روزرسانی آفلاین انجام شد — 100%", "نسخه جدید آماده است");
     }
 })();
 </script>

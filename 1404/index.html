@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" manifest="Cache.manifest">
+<html lang="fa" manifest="Cache.manifest">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -9,32 +9,82 @@
     </script>
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { min-height: 100%; background: #000; color: #fff; font: 14px/1.7 "Courier New", Courier, monospace; }
-      #brand { padding: 18px 24px; border: 0; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #444; display:flex; align-items:center; }
-      #brand img { width:24px; height:24px; border-radius:50%; margin-right:12px; background:#fff; }
+      html, body {
+        min-height: 100%;
+        height: 100%;
+        background-color: #dce2ea;
+        background-image:
+          linear-gradient(135deg, rgba(232,237,243,0.9) 0%, rgba(232,237,243,0.9) 28%, rgba(203,213,225,0.6) 28.1%, rgba(220,226,234,0.25) 55%, rgba(195,206,220,0.6) 55.1%, rgba(212,220,230,0.2) 100%),
+          linear-gradient(45deg, rgba(195,206,220,0.5) 0%, rgba(220,226,234,0.15) 35%, rgba(232,237,243,0.72) 35.1%, rgba(212,220,230,0.25) 70%, rgba(195,206,220,0.6) 70.1%, rgba(218,225,234,0.9) 100%);
+        background-position: center center;
+        background-repeat: no-repeat;
+        color: #0f172a;
+        font: 14px/1.7 "Segoe UI", Arial, Helvetica, sans-serif;
+        overflow: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        top: 56%;
+        left: 50%;
+        width: 310px;
+        height: 426px;
+        margin-top: -213px;
+        margin-left: -155px;
+        z-index: 0;
+        pointer-events: none;
+        background: url("../tanin-logo.png") center center / contain no-repeat;
+      }
+      #brand { position: relative; z-index: 1; padding: 18px 24px; border: 0; font-size: 15px; font-weight: 700; letter-spacing: 0; direction: rtl; color: #334155; display: flex; align-items: center; justify-content: flex-start; }
+      #brand img { width: 24px; height: 24px; border-radius: 50%; margin-right: 12px; background: #fff; }
 
-      #spin { position: fixed; top: calc(50% + 20px); left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 4px solid #1a1a1a; border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+      #spin { position: fixed; z-index: 2; top: calc(50% + 20px); left: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border: 4px solid rgba(15,23,42,0.18); border-top-color: #003263; background: rgba(255,255,255,0.88); border-radius: 50%; animation: spin 1s linear infinite; }
       @keyframes spin { to { transform: rotate(360deg); } }
 
-      #msg { position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%); text-align: center; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #f44; display: none; }
-
-      #success {
+      #msg {
         position: fixed;
+        z-index: 2;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
+        max-width: 88vw;
+        padding: 18px 32px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+        text-align: center;
+        direction: rtl;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: #b91c1c;
+        display: none;
+      }
+
+      #success {
+        position: fixed;
+        z-index: 2;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 88vw;
         display: none;
         flex-direction: column;
         align-items: center;
-        gap: 18px;
+        gap: 16px;
         text-align: center;
-        padding: 0 24px;
+        padding: 24px 36px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
       }
       #success-check {
         width: 72px;
         height: 72px;
         border-radius: 50%;
-        background: #0f0;
+        background: #15803d;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -43,7 +93,7 @@
       #success-check svg {
         width: 38px;
         height: 38px;
-        stroke: #000;
+        stroke: #ffffff;
         stroke-width: 3.5;
         stroke-linecap: round;
         stroke-linejoin: round;
@@ -55,18 +105,18 @@
         animation: drawCheck 0.35s ease 0.3s forwards;
       }
       #success-label {
-        font-size: 25px;
+        font-size: 26px;
         font-weight: bold;
-        letter-spacing: .15em;
-        text-transform: uppercase;
-        color: #0f0;
+        letter-spacing: 0;
+        direction: rtl;
+        color: #15803d;
         animation: fadeUp 0.4s ease 0.2s both;
       }
       #success-sub {
         font-size: 11px;
         letter-spacing: .2em;
         text-transform: uppercase;
-        color: #555;
+        color: #475569;
         animation: fadeUp 0.4s ease 0.35s both;
       }
       @keyframes popIn {
@@ -81,7 +131,7 @@
         100% { opacity: 1; transform: translateY(0); }
       }
 
-      #wrap { padding: 0; }
+      #wrap { position: relative; z-index: 1; padding: 0; }
       #state, #out { display: none; }
 
       body.done  #spin,
@@ -93,9 +143,9 @@
       body.log   #spin,
       body.log   #msg,
       body.log   #success { display: none; }
-      body.log   #wrap    { padding: 24px; }
-      body.log   #state   { display: block; font-size: 20px; font-weight: bold; margin-bottom: 12px; letter-spacing: .1em; }
-      body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: #050505; border: 0; padding: 14px; height: calc(100vh - 110px); overflow: auto; }
+      body.log   #wrap    { padding: 16px 24px 96px; }
+      body.log   #state   { display: block; font-size: 20px; font-weight: bold; margin-bottom: 12px; letter-spacing: .1em; color: #0f172a; }
+      body.log   #out     { display: block; white-space: pre-wrap; font: 12px/1.5 "Courier New", Courier, monospace; background: rgba(255,255,255,0.72); color: #0f172a; border: 1px solid rgba(15,23,42,0.14); border-radius: 8px; padding: 14px; height: calc(100vh - 190px); overflow: auto; }
 
       /* Keep the success indicator visible without covering the log output. */
       body.log.done #success {
@@ -112,20 +162,51 @@
       body.log.done #success-check { width: 32px; height: 32px; }
       body.log.done #success-check svg { width: 18px; height: 18px; }
       body.log.done #success-label { font-size: 14px; }
-      body.log.done #out { height: calc(100vh - 170px); }
-      body.log #state { text-align: center;}
+      body.log.done #out { height: calc(100vh - 240px); }
+      body.log #state { text-align: center; }
 
-      .ok   { color: #0f0; }
-      .bad  { color: #f44; }
-      .warn { color: #fc0; }
-      code  { color: #fff; background: #222; padding: 2px 4px; }
+      .ok   { color: #15803d; }
+      .bad  { color: #dc2626; }
+      .warn { color: #b45309; }
+      code  { color: #0f172a; background: rgba(15,23,42,0.08); padding: 2px 4px; border-radius: 3px; }
+
+      .tanin-footer {
+        position: fixed;
+        left: 36px;
+        right: 36px;
+        bottom: 24px;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+      }
+      .tanin-contact {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 52px;
+        font-weight: 700;
+        color: #0f1b2d;
+        letter-spacing: 0.6px;
+      }
+      .tanin-icon {
+        width: 60px;
+        height: 60px;
+        color: #0f1b2d;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .tanin-icon svg { width: 60px; height: 60px; }
     </style>
   </head>
   <body>
-    <div id="brand">Afterglow-AfUnix | PS4 14.04 GoldHEN</div>
+    <div id="brand" dir="rtl">کپی‌خور PS4 ورژن 14.04 — Afterglow-AfUnix</div>
 
     <div id="spin"></div>
-    <div id="msg">Restart your console</div>
+    <div id="msg" dir="rtl">عملیات شکست خورد، لطفا کنسول خود را خاموش و روشن کنید.</div>
 
     <div id="success">
       <div id="success-check">
@@ -133,10 +214,15 @@
           <polyline points="4,13 9,18 20,7" />
         </svg>
       </div>
-      <div id="success-label">Jailbreak Successful</div>
+      <div id="success-label" dir="rtl">عملیات موفقیت آمیز بود.</div>
     </div>
 
     <div id="wrap"><div id="state"></div><div id="out"></div></div>
+
+    <div class="tanin-footer" dir="ltr">
+      <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></span>01132365317</span>
+      <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>taninbabol</span>
+    </div>
 
     <script>
       (function () {
@@ -173,7 +259,7 @@
           fw = match[1] + "." + minor;
         }
         if (fw !== window.__gr1404Config.firmware) {
-          fail("ONLY PLAYSTATION 4 FIRMWARE 14.04 IS SUPPORTED");
+          fail("فقط برای PS4 با آپدیت 14.04");
           return;
         }
 
@@ -199,7 +285,7 @@
         };
 
         window.loaderError = function () {
-          fail("LOADER ERROR: js/jb.js COULD NOT BE LOADED");
+          fail("فایل کش ناقص است! حافظه مرورگر را پاک کرده و دوباره کش کنید.");
         };
         var module = document.createElement("script");
         module.type = "module";

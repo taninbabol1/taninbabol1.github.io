@@ -1,49 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exlpo | 14.05</title>
+<title>کپی‌خور PS4 ورژن 14.05 — Exlpo</title>
 <script>
      if (window.applicationCache.status === 0) {window.location.replace("cache.html");}
 </script>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000;color:#eee}
-body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
-#hdr{padding:14px 18px;border-bottom:1px solid #292929;background:#000;display:flex;align-items:center;gap:12px;flex:0 0 auto}
-#hdr b{font-size:14px;font-weight:400;letter-spacing:2px;color:#fff}
-#hdr span{font-size:11px;letter-spacing:1px;color:#888}
-#hdr .st{margin-left:auto;font-size:11px;letter-spacing:1px;color:#aaa}
-#hdr .st.ok{color:#fff}
-#hdr .st.bad{color:#f66}
-#hdr .st.run{color:#ddd}
-#log{flex:1 1 auto;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.7;color:#ddd}
-#log .ok{color:#fff}
-#log .bad{color:#ff7777}
-#log .warn{color:#bbb}
-#log .dim{color:#666}
-#bar{height:1px;background:#000;flex:0 0 1px}
-#bar i{display:block;height:100%;width:0;background:#ddd;transition:width .3s}
-#bar.bad i{background:#000}
-#bar.ok i{background:#fff}
-#foot{display:block;padding:10px 18px;border-top:1px solid #292929;background:#000;flex:0 0 auto;color:#777;font-size:11px;letter-spacing:1px;text-align:center;}
-#b{display:block;width:100%;margin:12px 0 0;padding:16px 12px;background:#111;color:#fff;border:1px solid #555;border-radius:0;font:700 15px/1 "Courier New",monospace;letter-spacing:4px;cursor:pointer}
-#b:active{background:#fff;color:#000}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  background-color:#dce2ea;
+  background-image:
+    linear-gradient(135deg, rgba(232,237,243,0.9) 0%, rgba(232,237,243,0.9) 28%, rgba(203,213,225,0.6) 28.1%, rgba(220,226,234,0.25) 55%, rgba(195,206,220,0.6) 55.1%, rgba(212,220,230,0.2) 100%),
+    linear-gradient(45deg, rgba(195,206,220,0.5) 0%, rgba(220,226,234,0.15) 35%, rgba(232,237,243,0.72) 35.1%, rgba(212,220,230,0.25) 70%, rgba(195,206,220,0.6) 70.1%, rgba(218,225,234,0.9) 100%);
+  background-position:center center;
+  background-repeat:no-repeat;
+  color:#0f172a;
+}
+body{position:relative;font:13px/1.55 "Segoe UI",Arial,Helvetica,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+body::before{
+  content:"";
+  position:fixed;
+  top:56%;
+  left:50%;
+  width:310px;
+  height:426px;
+  margin-top:-213px;
+  margin-left:-155px;
+  z-index:0;
+  pointer-events:none;
+  background:url("../tanin-logo.png") center center / contain no-repeat;
+}
+#hdr{position:relative;z-index:1;padding:14px 20px;border-bottom:1px solid rgba(15,23,42,0.14);background:rgba(255,255,255,0.62);display:flex;align-items:center;gap:12px;flex:0 0 auto;direction:rtl}
+#hdr b{font-size:16px;font-weight:700;letter-spacing:0;color:#0f172a}
+#hdr span{font-size:13px;font-weight:700;letter-spacing:0;color:#b8860b}
+#hdr .st{margin-right:auto;font-size:14px;font-weight:700;letter-spacing:0;color:#334155}
+#hdr .st.ok{color:#15803d}
+#hdr .st.bad{color:#dc2626}
+#hdr .st.run{color:#003263}
+#log{position:relative;z-index:1;flex:1 1 auto;overflow-y:auto;margin:14px 24px 10px;padding:14px 18px;background:rgba(255,255,255,0.65);border:1px solid rgba(15,23,42,0.12);border-radius:8px;white-space:pre-wrap;word-break:break-word;font:12px/1.7 "Courier New",monospace;color:#0f172a;direction:ltr;text-align:left}
+#log .fa-msg{direction:rtl;text-align:right;font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-size:14px}
+#log .ok{color:#15803d;font-weight:700}
+#log .bad{color:#dc2626;font-weight:700}
+#log .warn{color:#b45309;font-weight:700}
+#log .dim{color:#475569}
+#bar{position:relative;z-index:1;height:4px;background:rgba(15,23,42,0.12);flex:0 0 4px}
+#bar i{display:block;height:100%;width:0;background:#b8860b;transition:width .3s}
+#bar.bad i{background:#dc2626}
+#bar.ok i{background:#15803d}
+#foot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 36px 20px;flex:0 0 auto;pointer-events:none}
+.tanin-contact{display:inline-flex;align-items:center;gap:16px;font-size:48px;font-weight:700;color:#0f1b2d;letter-spacing:0.6px}
+.tanin-icon{width:54px;height:54px;color:#0f1b2d;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.tanin-icon svg{width:54px;height:54px}
+#b{display:block;width:100%;margin:12px 0 0;padding:16px 12px;background:#003263;color:#fff;border:none;border-radius:4px;font:700 15px/1 "Segoe UI",Arial,sans-serif;letter-spacing:3px;cursor:pointer}
+#b:active{background:#0069d9;color:#fff}
 #b.off,#b:disabled{opacity:.35;cursor:default}
 #btn-hen,#payload-select,#btn-log{display:none!important}
 #msg,#out{display:none!important}
 </style>
 </head>
 <body>
-<div id="hdr">
-  <b>Exlpo</b>
-  <span id="hdr-fw">GOLDHEN</span>
-  <div id="hdr-st" class="st">READY</div>
+<div id="hdr" dir="rtl">
+  <b>کپی‌خور PS4 ورژن 14.05</b>
+  <span id="hdr-fw">Exlpo GoldHEN</span>
+  <div id="hdr-st" class="st">آماده</div>
 </div>
 <div id="bar"><i id="fill"></i></div>
 <div id="log"></div>
-<div id="foot">Karo</div>
+<div id="foot" dir="ltr">
+  <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></span>01132365317</span>
+  <span class="tanin-contact"><span class="tanin-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>taninbabol</span>
+</div>
 <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>
 <a id="btn-log" href="results.log">LOG</a>
@@ -94,24 +125,24 @@ body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;o
   function statusFor(tag, detail) {
     var s = tag + " " + (detail || "");
     if (tag === "X1408S-DONE") {
-      setSt("DONE", "ok");
+      setSt("موفقیت‌آمیز", "ok");
       if (barEl) barEl.className = "ok";
       if (fillEl) fillEl.style.width = "100%";
       if (goldBtn) goldBtn.textContent = "GOLDHEN // LOADED";
-      addLine("KEX  GoldHEN launched", "ok");
+      addLine("عملیات موفقیت آمیز بود — GoldHEN اجرا شد.", "ok fa-msg");
       return;
     }
     if (/ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH/i.test(tag + " " + s)) {
-      setSt(/RETRY|NOWIN/.test(tag) ? "RETRY" : "FAIL", "bad");
+      setSt(/RETRY|NOWIN/.test(tag) ? "تلاش مجدد..." : "عملیات شکست خورد", "bad");
       if (barEl) barEl.className = "bad";
       return;
     }
     if (/^X1408S-(IFRAME|FONT|FACE2|S1|HIT|WARM|FREED|STR|ACC|VT|CANDS|FOUND|PRE|CF|PTR|WIN|CHAIN|BUF|OFF|PATCH1|API|TEST|JSCELL|SLOTS|VER)/.test(tag)) {
-      setSt("KERNEL", "run");
+      setSt("لطفا صبر کنید...", "run");
     } else if (/^X1408S-(WORKER|MC|SCAN|RIG|G-T|WENTER|DCE|GOLDFETCH|PIVOT|MAIN)/.test(tag)) {
-      setSt("KERNEL", "run");
+      setSt("لطفا صبر کنید...", "run");
     } else if (/^X1408S-/.test(tag)) {
-      setSt("RUN", "run");
+      setSt("در حال اجرا...", "run");
     }
   }
 
@@ -135,14 +166,14 @@ body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;o
   } catch (e) { window.__kexAttempt = 1; }
 
   var m = /PlayStation/.test(navigator.userAgent || "");
-  setSt("READY", "");
-  addLine("Exlpo GoldHEN 14.05", "dim");
+  setSt("آماده", "");
+  addLine("کپی‌خور PS4 ورژن 14.05 (Exlpo GoldHEN)", "dim fa-msg");
   addLine("KEX  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
 
   if (btn) {
     btn.addEventListener("click", function () {
-      setSt("RUN", "run");
-      addLine("KEX  ROOT pressed - wait, do not close or reload", "warn");
+      setSt("در حال اجرا...", "run");
+      addLine("در حال اجرا، لطفا مرورگر را نبندید...", "warn fa-msg");
     });
   }
   window.addEventListener("error", function (e) {
