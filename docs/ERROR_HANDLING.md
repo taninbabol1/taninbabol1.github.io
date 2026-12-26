@@ -22,6 +22,11 @@ Because `p4jb` runs purely client-side in the PS4 WebKit browser (where DevTools
 - **UI Message:** `Unsupported Firmware: <span style="color: red;"><fwVersion></span>`.
 - **Recovery:** Use dedicated `672/` or `672goldhen/` from root `index.html`, or verify firmware support.
 
+### Strict Firmware Guard (`1404/index.html`)
+- **Trigger:** `navigator.userAgent` does not parse to exact PS4 firmware `14.04`.
+- **UI Message:** `"ONLY PLAYSTATION 4 FIRMWARE 14.04 IS SUPPORTED"` (hides spinner `#spin`, shows `#msg`).
+- **Recovery:** Open from a PS4 running firmware `14.04`, or select the matching host from root `index.html`.
+
 ### Strict BCD Target Errors (`g2all/700/config.js`, `g2all/900/config.js`)
 - **Trigger:** `set_target(value)` receives non-integer, out-of-range (`< 0` or `>= 0x20000`), or invalid BCD firmware format.
 - **Behavior:** Throws `TypeError` or `RangeError`, caught by `alert.js` and surfaced via `alert()`.
@@ -55,6 +60,11 @@ Because `p4jb` runs purely client-side in the PS4 WebKit browser (where DevTools
 - **UI Message:** `"Failed to Load! Restart Your Console ..."` styled in `color: yellow`.
 - **Recovery:** Reboot the PS4 console (required after memory corruption / failed kernel state) and retry.
 
+### Isolated Higher-FW Exploit Errors (`1404/`, `1405/`)
+- **`1404/index.html` (`loaderError`):** If ES module `./js/jb.js` fails to load (incomplete/corrupt AppCache), hides `#spin` and displays `"LOADER ERROR: js/jb.js COULD NOT BE LOADED"`. Recovery: clear browser data and reinstall cache via `1404/cache.html`.
+- **`1405/index.html` (`Exlpo` status & retry):** Logs step tags (`X1408S-*`) into `#log` and updates `#hdr-st`. On `X1408S-RETRY` / `X1408S-NOWIN`, resets progress bar to `0%`, displays `Retry...` / status `RETRY`, and tracks attempts in `sessionStorage.x1408s_try`. On `ERR|FAIL|ABORT|MISS|NOMATCH|THREW|MISMATCH`, marks status `FAIL` (red). Recovery: reload or reboot console.
+- **`1404/cache.html` & `1405/cache.html`:** On `applicationCache.error` when uncached (`UNCACHED`), displays `"Cache download failed — Check the host connection and reload this page"`; if already cached, falls back to existing cache (`"Using existing cache"`). Supports `?update=1` to force `applicationCache.update()`.
+
 ### Pass / Fail Tracking (`672goldhen/index.html`, `672/index.html`)
 - **Behavior:** `localStorage.passcount` and `localStorage.failcount` track exploit attempts and display `Pass = X | Fail = Y` in the page header.
 
@@ -84,4 +94,7 @@ Because `p4jb` runs purely client-side in the PS4 WebKit browser (where DevTools
 | `"Content not Found!"` | Partial/stale AppCache | Clear PS4 browser data & re-cache online |
 | `"Failed to Load! Restart Your Console ..."` | Kernel/WebKit race failure | Fully restart PS4 and retry |
 | Browser "There is not enough free system memory" | WebKit heap spray failure | Dismiss/refresh page or restart PS4 |
+| `"ONLY PLAYSTATION 4 FIRMWARE 14.04 IS SUPPORTED"` | `1404/` opened on non-14.04 browser | Return to root `/` and pick matching firmware host |
+| `"LOADER ERROR: js/jb.js COULD NOT BE LOADED"` | Partial/corrupt `1404/` AppCache | Clear PS4 browser data & re-cache `1404/cache.html` online |
+| `1405/` shows `RETRY` or `FAIL` | FontFace/kernel race did not win | Wait for auto-retry, reload, or reboot PS4 |
 | Old UI persists after deploying update | PS4 AppCache didn't detect manifest change | Bump `.manifest` content (e.g., version comment) or clear PS4 browser data |

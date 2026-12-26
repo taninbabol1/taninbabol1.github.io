@@ -32,6 +32,7 @@ MIME_TYPES = {
     ".md": "text/markdown; charset=utf-8",
     ".webm": "video/webm",
     ".mp4": "video/mp4",
+    ".ttf": "font/ttf",
     ".woff": "font/woff",
     ".woff2": "font/woff2",
 }
@@ -47,6 +48,7 @@ CACHEABLE_MEDIA_EXTS = {
     ".ico",
     ".bin",
     ".elf",
+    ".ttf",
     ".woff",
     ".woff2",
 }

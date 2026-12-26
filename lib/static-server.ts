@@ -23,6 +23,7 @@ const MIME_TYPES: Record<string, string> = {
   '.md': 'text/markdown; charset=utf-8',
   '.webm': 'video/webm',
   '.mp4': 'video/mp4',
+  '.ttf': 'font/ttf',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
 };
@@ -38,6 +39,7 @@ const CACHEABLE_MEDIA_EXTS = new Set([
   '.ico',
   '.bin',
   '.elf',
+  '.ttf',
   '.woff',
   '.woff2',
 ]);

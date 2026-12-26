@@ -7,6 +7,16 @@ All notable changes to `p4jb` will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- Added isolated PS4 `14.04` and `14.05` GoldHEN hosts vendored from `KAR0218/KAR0218.github.io` (`main` @ `d0fc38b`) without modifying `g2all/wobkot/` or legacy firmware folders:
+  - Added `1404/` (`Afterglow-AfUnix` — `index.html`, `cache.html`, `Cache.manifest`, `payload.bin`, `rpc_worker.js`, `js/*`, `js/stages/*`) for PS4 `14.04` GoldHEN; updated `1404/cache.html` title/heading branding to `TANIN` while leaving exploit DOM, JS, and binaries untouched.
+  - Added `1405/` (`Exlpo` — `index.html`, `cache.html`, `Cache.manifest`, `f.ttf`, `goldhen.bin`, `main.js`, `rpc_worker.js`) for PS4 `14.05` GoldHEN; updated `1405/cache.html` title/heading branding to `TANIN` while leaving exploit DOM, JS, font trigger, and binary untouched.
+  - Added `font/ttf` MIME type and static cache support for `.ttf` (`1405/f.ttf`) across `lib/static-server.ts`, `server.py`, and `scripts/server.ps1`.
+  - Extended `tests/static-server.test.ts` with `.ttf` MIME/`Cache-Control` checks, `/1404/` and `/1405/` HTTP checks, and manifest integrity assertions for `1404/Cache.manifest` and `1405/Cache.manifest`.
+- Redesigned root `index.html` and `style.css` button layout into three structured rows (`.btn-row`):
+  - Top row: 3 gold two-line hero buttons (`.btn.btn-multi.btn-hero`) — `Wobkot` (`PS4: 5.05 & 7.00–14.02 GoldHEN` → `g2all/index.html`), `Afterglow-AfUnix` (`PS4: 14.04 GoldHEN` → `1404/index.html`), and `Exlpo` (`PS4: 14.05 GoldHEN` → `1405/index.html`).
+  - Middle row: all 5 legacy buttons (`5.05 FW v2.5`, `6.72 FW GoldHEN`, `6.72 FW v3.0`, `9.00 FW GoldHEN`, `9.00 FW v3.0`) on a single horizontal row using `.btn.btn-compact` (`198px` width, `17px` font) so they fit cleanly on `1280px` PS4 viewports without altering sub-host `.btn` dimensions.
+  - Bottom row: `Restore Host`, removing nested `<a><button>` markup in root `index.html`.
+- Updated `docs/PRD.md`, `docs/DESIGN_SYSTEM.md`, `docs/UX_FLOWS.md`, `docs/ARCHITECTURE.md`, `docs/ERROR_HANDLING.md`, `docs/TESTING.md`, `docs/DECISIONS.md` (Decision 006), `README.md`, and `AGENTS.md` to document `14.04`/`14.05` hosts and the new root layout.
 - Added cross-platform 1–2 click local host launchers and offline setup guide (no changes to PS4 host HTML/CSS/JS/manifest files):
   - Upgraded `server.ts` with automatic free-port selection (`8080..8099` when `PORT` is unset) and clear LAN `PS4 URL` startup banner.
   - Added zero-dependency `server.py` (matching MIME types, `Cache-Control`, auto-port, and offline LAN IP detection) for iPhone (`a-Shell`), Android (`Termux`), Windows, and Linux.

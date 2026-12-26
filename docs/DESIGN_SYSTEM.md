@@ -96,7 +96,16 @@ All buttons share the base `.btn` class in `style.css`:
   - `transition-duration: 0.4s;`
   - `background-color: #003263;` (hover: `#0069d9`)
 - **Primary / Standard Action (`.btn`):** Firmware hosts, standard offline payloads, `Return`.
-- **Multi-FW Highlight (`.btn.btn-multi`):** `#b8860b` → hover `#daa520` (used for `GoldHEN Multi FW`).
+- **Multi-FW / Featured Gold Highlight (`.btn.btn-multi`):** `#b8860b` → hover `#daa520` (used for the top row of featured GoldHEN hosts: `Wobkot`, `Afterglow-AfUnix`, `Exlpo`).
+- **Two-Line Gold Hero Button (`.btn.btn-multi.btn-hero`):**
+  - `width: 268px; height: 74px; padding: 8px 10px; line-height: 1.25; vertical-align: top;`
+  - `.btn-hero-title`: `display: block; font-size: 23px; font-weight: 700; color: #ffffff;`
+  - `.btn-hero-sub`: `display: block; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: #fef3c7;`
+  - Used exclusively in the top `.btn-row` of root `index.html` (3 buttons ≈ `834px` total width).
+- **Compact Legacy Row Button (`.btn.btn-compact`):**
+  - `width: 198px; height: 44px; padding-bottom: 3px; font-size: 17px; margin-left: 4px; margin-right: 4px;`
+  - Used exclusively in the middle `.btn-row` of root `index.html` so all 5 legacy hosts (`5.05`, `6.72 GoldHEN`, `6.72 v3.0`, `9.00 GoldHEN`, `9.00 v3.0` ≈ `1046px` total width) stay in a single horizontal row on `1280px` PS4 viewports without altering `.btn` dimensions on sub-hosts (`505/`, `672/`, `900v3/`).
+- **Row Wrapper (`.btn-row`):** `margin: 4px auto; white-space: nowrap;` groups each root menu tier (`3` gold hero buttons → `5` compact legacy buttons → `Restore Host`).
 - **Online / Support Action (`.btn.btn-onln`):** `#076300` → hover `#18891b` (used for online-only features like `PS4 Trainer Web`, `Games-Mods (Online)`, and `For Donations`; root donations button overrides width to `468px`).
 - **Special / Toolbox Action (`.btn.btn-toolbox`):** `#ae2301` → hover `#d42a01` (used for `Orbis-Toolbox`).
 - **Disabled / Loading States:** Not styled via CSS `:disabled`; instead, exploit pages hide `#menu` (`display: none`) and show `#progress` (`display: block`) during execution.
@@ -127,7 +136,8 @@ Pages use simple `display: block` / `display: none` section `<div>` containers t
 - **Header:** Full-width `<h1>` title (often `id="msgs"` on menu pages so hover descriptions appear at the top) followed by `<hr><br>`.
 - **Submenus:** In-page view swapping (`display: none` / `display: block`) with a `Return` button at the bottom.
 - **Cross-Page Links:** Mix of `<button onclick="location.replace(...)">` (avoids adding entries to browser history on PS4) and `<a href="..."><button>...</button></a>`.
-- **Footer:** None (all `Designed by` and `Special Thanks` footer lines have been removed across all host pages so no bottom text obscures the background video).
+- **Isolated Exploit Pages (`1404/`, `1405/`):**
+  - Intentionally keep their self-contained dark minimal CSS (`#000`/`#111`) instead of importing `../style.css` so WebKit heap layout and FontFace/DOM triggers remain identical to upstream `KAR0218` builds. Only `1404/cache.html` and `1405/cache.html` `<title>`/`<h1>` labels carry `TANIN` branding.
 
 ---
 

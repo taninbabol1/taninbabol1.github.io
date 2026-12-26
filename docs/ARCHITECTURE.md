@@ -14,7 +14,7 @@
 
 - **Pattern:** Static Multi-Page Application (MPA) with Client-Side Firmware Routing.
 - **Reason:**
-  - PS4 firmware versions (`5.05`–`14.02`) span multiple WebKit generations that do not support modern Service Workers or heavy ES2022+ JavaScript bundles.
+  - PS4 firmware versions (`5.05`–`14.05`) span multiple WebKit generations that do not support modern Service Workers or heavy ES2022+ JavaScript bundles.
   - Zero build step allows direct deployment to GitHub Pages or lightweight LAN HTTP servers without compilation.
   - Self-contained directory isolation per firmware lets each host maintain its own `cache.manifest` and prevents unrelated WebKit bugs from leaking across firmware versions.
 
@@ -25,9 +25,10 @@
 - **Markup:** HTML5 (`<!DOCTYPE html>`, `<html manifest="...">` for AppCache).
 - **Styling:** Shared CSS3 (`style.css`) + inline layout/status styles.
 - **Scripting:**
-  - Vanilla ES5/ES6 JavaScript (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `restore/`).
-  - Native ES Modules (`<script type="module">`) in `g2all/700/`, `g2all/900/`, and `g2all/slopkit/`.
-  - Web Workers (`g2all/css/worker.js`, `g2all/css/workers.js`, `g2all/slopkit/rpc_worker.js`).
+  - Vanilla ES5/ES6 JavaScript (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `restore/`, `1405/`).
+  - Native ES Modules (`<script type="module">`) in `g2all/700/` and `1404/js/`.
+  - Web Workers (`1404/rpc_worker.js`, `1404/js/rpc_worker.js`, `1405/rpc_worker.js`, `g2all/wobkot/worker.js`).
+  - Binary font trigger asset (`1405/f.ttf`, served as `font/ttf`) used by the `14.05` `Exlpo` FontFace exploit chain.
 - **Offline Persistence:** HTML5 Application Cache (`window.applicationCache` + `*.manifest` files) and `localStorage` (used in `672goldhen/` for `cached672`, `passcount`, `failcount`).
 - **Payload Transport:** `XMLHttpRequest` (`responseType = "arraybuffer"`) and `fetch()` (`g2all/css/main.js`) to load binary `.bin`/`.elf` payloads into allocated RWX memory pages via syscall `477` (`mmap`) / `pthread_create`.
 - **Database / Backend / Auth:** None (pure static file hosting).
@@ -45,6 +46,11 @@
 - Routes uncached clients (`window.applicationCache.status == '0'`) to a firmware-family cache installer (`cache505.html`, `cache700.html`, `cachewobkot.html`).
 - Routes cached clients to the matching exploit entrypoint (`505/exploit.js`, `700/alert.js`, or `wobkot/main.js`) and loads `g2all/goldhen_2.4b19.3.bin`.
 
+### Dedicated Higher-FW Hosts (`1404/`, `1405/`)
+- Isolated static directories vendored from `KAR0218/KAR0218.github.io` (`d0fc38b`) so `14.04` and `14.05` support ships immediately without touching `g2all/wobkot/` or conflicting with `GamerHack` upstream merges.
+- **`1404/` (`Afterglow-AfUnix`):** Checks PS4 `14.04` UA, installs offline files via `1404/cache.html` + `1404/Cache.manifest`, runs ES module chain (`js/jb.js`, `js/chain_afunix.js`, `js/stages/*`, `rpc_worker.js`), and loads `1404/payload.bin` (GoldHEN).
+- **`1405/` (`Exlpo`):** Installs offline files via `1405/cache.html` + `1405/Cache.manifest`, runs `1405/main.js` + `1405/f.ttf` + `1405/rpc_worker.js`, and loads `1405/goldhen.bin`.
+
 ### Dedicated Legacy Hosts (`505/`, `672goldhen/`, `672/`, `900goldhen/`, `900v3/`)
 - Single-firmware hosts supporting either automatic GoldHEN (`672goldhen/`, `900goldhen/`) or full interactive payload dashboards (`505/`, `672/`, `900v3/`).
 - Each folder bundles its own `cache.manifest`, exploit scripts, and `.bin` payloads.
@@ -58,7 +64,9 @@
 
 ```mermaid
 flowchart TD
-    Root["Root: index.html + style.css"] --> G2All["g2all/ (Multi-FW Auto 5.05, 7.00-14.02)"]
+    Root["Root: index.html + style.css"] --> G2All["g2all/ (Wobkot / Multi-FW 5.05, 7.00-14.02)"]
+    Root --> H1404["1404/ (Afterglow-AfUnix 14.04 GoldHEN)"]
+    Root --> H1405["1405/ (Exlpo 14.05 GoldHEN)"]
     Root --> H505["505/ (Host v2.5)"]
     Root --> H672G["672goldhen/ (Auto GoldHEN)"]
     Root --> H672["672/ (Host v3.0)"]
@@ -71,6 +79,12 @@ flowchart TD
     Router -->|"5.05 - 5.07"| E505["g2all/505/exploit.js"]
     Router -->|"7.00 - 8.52"| E700["g2all/700/alert.js -> psfree.js + lapse.js"]
     Router -->|"9.00 - 14.02"| EWobkot["g2all/wobkot/main.js"]
+
+    H1404 -->|"status === 0"| C1404["1404/cache.html + Cache.manifest"]
+    H1404 -->|"Cached (FW 14.04)"| E1404["1404/js/jb.js -> chain_afunix.js + payload.bin"]
+
+    H1405 -->|"status === 0"| C1405["1405/cache.html + Cache.manifest"]
+    H1405 -->|"Cached (FW 14.05)"| E1405["1405/main.js + f.ttf + rpc_worker.js -> goldhen.bin"]
 ```
 
 ---
@@ -102,6 +116,8 @@ p4jb/
 ├── 672/                       # PS4 6.72 Host v3.0 (jb2.js, frontend.js, payload.js, *.bin)
 ├── 900goldhen/                # PS4 9.00 Auto GoldHEN host (webkit.js, kexploit.js, rop.js, int64.js)
 ├── 900v3/                     # PS4 9.00 Host v3.0 (full payloads, Linux loaders, webactivator, mods)
+├── 1404/                      # Isolated PS4 14.04 GoldHEN Host (Afterglow-AfUnix: index/cache/Cache.manifest, js/*, payload.bin, rpc_worker.js)
+├── 1405/                      # Isolated PS4 14.05 GoldHEN Host (Exlpo: index/cache/Cache.manifest, main.js, f.ttf, goldhen.bin, rpc_worker.js)
 ├── g2all/                     # Multi-FW Auto-Host (5.05 & 7.00-14.02)
 │   ├── index.html             # UA parser & firmware router
 │   ├── cache*.html            # Per-family cache installers
@@ -132,6 +148,7 @@ See [DECISIONS.md](DECISIONS.md) for full ADRs covering:
 - **Decision 002:** HTML5 AppCache over Service Workers.
 - **Decision 003:** `main` + `upstream-main` + `feat/*` Git branching model.
 - **Decision 004:** Conflict-minimizing customization isolation.
+- **Decision 006:** Isolated vendoring of `1404/` and `1405/` hosts from `KAR0218/KAR0218.github.io` instead of full migration to `WebKitty`.
 
 ---
 

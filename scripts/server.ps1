@@ -27,11 +27,12 @@ $mimeTypes = @{
     '.md'       = 'text/markdown; charset=utf-8'
     '.webm'     = 'video/webm'
     '.mp4'      = 'video/mp4'
+    '.ttf'      = 'font/ttf'
     '.woff'     = 'font/woff'
     '.woff2'    = 'font/woff2'
 }
 
-$cacheableExts = @('.webm', '.mp4', '.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico', '.bin', '.elf', '.woff', '.woff2')
+$cacheableExts = @('.webm', '.mp4', '.jpg', '.jpeg', '.png', '.gif', '.svg', '.ico', '.bin', '.elf', '.ttf', '.woff', '.woff2')
 
 function Get-LanIps {
     $preferred = @()

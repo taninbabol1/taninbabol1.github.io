@@ -10,11 +10,14 @@
 flowchart LR
     A[PS4 Browser Opens Host URL] --> B[Root Menu: index.html]
     B --> C{Select Host}
-    C -->|GoldHEN Multi FW| D[g2all/index.html]
-    C -->|Dedicated FW Host| E[505 / 672 / 900]
+    C -->|Wobkot 5.05 & 7.00-14.02| D[g2all/index.html]
+    C -->|Afterglow-AfUnix 14.04| D1404[1404/index.html]
+    C -->|Exlpo 14.05| D1405[1405/index.html]
+    C -->|Dedicated Legacy FW| E[505 / 672 / 900]
     C -->|Restore Host| F[restore/index.html]
-    C -->|Donations| G[#crypto View]
     D --> H{AppCache Status == 0?}
+    D1404 --> H
+    D1405 --> H
     E --> H
     H -->|Yes: Uncached| I[Redirect to cache*.html]
     I --> J[Install Offline Cache 0%-100%]
@@ -66,6 +69,22 @@ flowchart LR
   - Unsupported PS4 FW (e.g., `6.72` or gap versions): `"Unsupported Firmware: <version>"` (version in red).
   - Missing script (`script.onerror`): `"Content not Found! - Clear Browser Data and Re-Install Cache ..."`.
   - Exploit failure (`slopkit` / `css`): `"Failed to Load! Restart Your Console ..."` in yellow.
+
+---
+
+## Flow 2B — Dedicated Higher-FW GoldHEN Hosts (`1404/` & `1405/`)
+
+### `1404/` (`Afterglow-AfUnix`)
+1. User clicks **Afterglow-AfUnix** (`PS4: 14.04 GoldHEN`) on root `index.html` → navigates to `1404/index.html`.
+2. If uncached (`applicationCache.status === 0`), redirects to `1404/cache.html` (manifest `1404/Cache.manifest`), shows progress bar `0%–100%`, and returns to `1404/index.html` after completion.
+3. Cached page checks `navigator.userAgent` strictly for PS4 `14.04`, appends query config (`window.__gr1404Config`), and loads `<script type="module" src="./js/jb.js">`.
+4. Exploit loads `1404/payload.bin` (GoldHEN) and displays the animated green checkmark (`Jailbreak Successful`).
+
+### `1405/` (`Exlpo`)
+1. User clicks **Exlpo** (`PS4: 14.05 GoldHEN`) on root `index.html` → navigates to `1405/index.html`.
+2. If uncached (`applicationCache.status === 0`), redirects to `1405/cache.html` (manifest `1405/Cache.manifest`), caches `index.html`, `cache.html`, `f.ttf`, `goldhen.bin`, `main.js`, and `rpc_worker.js`, then returns to `1405/index.html`.
+3. `1405/main.js` executes the `Exlpo` FontFace/kernel chain, streaming `X1408S-*` status tags to `#log` and updating `#fill` (`0%–100%`).
+4. On `X1408S-DONE`, GoldHEN (`1405/goldhen.bin`) launches (`GOLDHEN // LOADED`).
 
 ---
 

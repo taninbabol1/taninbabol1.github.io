@@ -86,3 +86,21 @@
 - **Consequences:**
   - **Positive:** Consistent AI-assisted development and clear onboarding.
   - **Tradeoff:** Small documentation maintenance step added to the Definition of Done.
+
+---
+
+## Decision 006
+
+- **Title:** Vendor `1404/` (`Afterglow-AfUnix`) and `1405/` (`Exlpo`) as Isolated Static Hosts from `KAR0218` Instead of Migrating to `WebKitty`
+- **Date:** 2026-12-26
+- **Status:** Accepted
+- **Context:** PS4 jailbreaks for firmware `14.04` and `14.05` became available while `upstream` (`GamerHack/GamerHack.github.io`) still capped `g2all/` at `14.02` (`wobkot`). Two external sources offered `14.04`/`14.05`: `KAR0218/KAR0218.github.io` (pure static per-firmware folders) and `ArabPixel/WebKitty` (modular host using Babel, `CacheMaker.py`, and AGPL-3.0).
+- **Decision:** Vendor `1404/` and `1405/` verbatim from `KAR0218/KAR0218.github.io` (`d0fc38b`) as standalone directories linked directly from root `index.html`, keep their exploit DOM/JS/binaries untouched (updating only `cache.html` title/heading branding to `TANIN`), add `.ttf` MIME support in local servers for `1405/f.ttf`, and redesign root `index.html` into a 3-row layout (top 3 gold hero buttons, middle 5 compact legacy buttons, bottom Restore).
+- **Alternatives:**
+  - Migrate the entire repository to `ArabPixel/WebKitty` (rejected for now: breaks Decision 001 zero-build constraint, requires re-implementing TANIN branding, Persian localization, and `restore/` from scratch).
+  - Migrate entirely to `KAR0218/KAR0218.github.io` (rejected: bloated with duplicate PS4/PS5 folders and harder to maintain).
+  - Inject `14.04`/`14.05` inside `g2all/` (rejected: `14.04` and `14.05` use separate exploit chains, and keeping them in standalone folders prevents merge conflicts when `GamerHack` later updates `g2all/`).
+- **Reason:** Preserves 100% of existing `5.05`–`14.02` stability, TANIN UI, zero-build static architecture, and clean `upstream-main` merges, while making future `1404/`/`1405/` exploit patches a clean drop-in folder replacement.
+- **Consequences:**
+  - **Positive:** Fast delivery of `14.04` and `14.05`, zero conflict risk with `upstream-main`, easy per-folder updates as new `14.04`/`14.05` stability fixes land.
+  - **Tradeoff:** `1404/` and `1405/` keep their own minimal dark exploit UI rather than sharing root `style.css` to avoid disturbing WebKit heap/FontFace exploit behavior; `1404/` and `1405/` must be refreshed manually from `KAR0218` until/unless `GamerHack` integrates them into `g2all/`.

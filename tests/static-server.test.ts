@@ -16,6 +16,7 @@ test('getMimeType returns required MIME types for PS4 host assets', () => {
   assert.equal(getMimeType('g2all/700.manifest'), 'text/cache-manifest; charset=utf-8');
   assert.equal(getMimeType('g2all/goldhen_2.4b19.3.bin'), 'application/octet-stream');
   assert.equal(getMimeType('g2all/700/kpatch/700.elf'), 'application/octet-stream');
+  assert.equal(getMimeType('1405/f.ttf'), 'font/ttf');
   assert.equal(getMimeType('tanin-logo.png'), 'image/png');
   assert.equal(getMimeType('IMG.JPG'), 'image/jpeg');
 });
@@ -23,6 +24,7 @@ test('getMimeType returns required MIME types for PS4 host assets', () => {
 test('getCacheControl distinguishes media/binaries from HTML, JS, CSS, and manifests', () => {
   assert.equal(getCacheControl('tanin-logo.png'), 'public, max-age=3600');
   assert.equal(getCacheControl('g2all/goldhen_2.4b19.3.bin'), 'public, max-age=3600');
+  assert.equal(getCacheControl('1405/f.ttf'), 'public, max-age=3600');
   assert.equal(getCacheControl('index.html'), 'no-cache');
   assert.equal(getCacheControl('style.css'), 'no-cache');
   assert.equal(getCacheControl('505/cache.manifest'), 'no-cache');
@@ -125,6 +127,19 @@ test('static handler serves root, assets, manifests, binaries, video ranges, ETa
     assert.equal(subHostRes.status, 200);
     assert.equal(subHostRes.headers.get('content-type'), 'text/html; charset=utf-8');
 
+    const host1404Res = await fetch(`${baseUrl}/1404/`);
+    assert.equal(host1404Res.status, 200);
+    assert.equal(host1404Res.headers.get('content-type'), 'text/html; charset=utf-8');
+
+    const host1405Res = await fetch(`${baseUrl}/1405/`);
+    assert.equal(host1405Res.status, 200);
+    assert.equal(host1405Res.headers.get('content-type'), 'text/html; charset=utf-8');
+
+    const font1405Res = await fetch(`${baseUrl}/1405/f.ttf`, { method: 'HEAD' });
+    assert.equal(font1405Res.status, 200);
+    assert.equal(font1405Res.headers.get('content-type'), 'font/ttf');
+    assert.equal(font1405Res.headers.get('cache-control'), 'public, max-age=3600');
+
     const missingRes = await fetch(`${baseUrl}/does-not-exist-12345`);
     assert.equal(missingRes.status, 404);
 
@@ -187,6 +202,31 @@ test('all offline manifests list existing local assets and lightweight tanin-log
       }
       if (inNetwork || line === '*') continue;
       const cleanRel = line.split('?')[0].replace(/\\/g, '/');
+      const resolved = path.resolve(manifestDir, cleanRel);
+    assert.ok(fs.existsSync(resolved), `Missing manifest asset: ${manifestRel} -> ${line}`);
+    }
+  }
+});
+
+test('isolated 1404 and 1405 manifests list existing local assets without backslashes', () => {
+  for (const manifestRel of ['1404/Cache.manifest', '1405/Cache.manifest']) {
+    const manifestPath = path.join(ROOT_DIR, manifestRel);
+    const manifestDir = path.dirname(manifestPath);
+    const content = fs.readFileSync(manifestPath, 'utf8');
+    assert.doesNotMatch(content, /\\/);
+    let inNetwork = false;
+    for (const rawLine of content.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#') || line === 'CACHE MANIFEST' || line === 'CACHE:') {
+        inNetwork = false;
+        continue;
+      }
+      if (line === 'NETWORK:' || line === 'FALLBACK:') {
+        inNetwork = true;
+        continue;
+      }
+      if (inNetwork || line === '*') continue;
+      const cleanRel = line.split('?')[0];
       const resolved = path.resolve(manifestDir, cleanRel);
       assert.ok(fs.existsSync(resolved), `Missing manifest asset: ${manifestRel} -> ${line}`);
     }

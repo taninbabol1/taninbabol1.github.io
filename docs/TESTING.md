@@ -7,11 +7,12 @@
 ## 1. Testing Goals
 
 Critical functionality that must be verified before merging changes to `main`:
-- Root navigation (`index.html`) and all sub-host links resolve without 404s.
+- Root navigation (`index.html`) and all 9 sub-host links (`g2all/`, `1404/`, `1405/`, `505/`, `672*`, `900*`, `restore/`) resolve without 404s.
 - `g2all/index.html` routes every supported PS4 User-Agent firmware string (`5.05`–`14.02`) and non-PS4 User-Agent correctly.
-- Every `*.manifest` file lists valid, case-exact paths to existing local files (and flags backslash/missing-file bugs).
-- UI layout (`style.css`, `#menu`, `#progress`, `#mods`, `#lnx`, `#crypto`) fits within `720p`/`1080p` PS4 viewports without clipped buttons under `overflow: hidden`.
-- Offline caching and payload loading succeed on target PS4 hardware when exploit/cache files are touched.
+- Every `*.manifest` file (including `1404/Cache.manifest` and `1405/Cache.manifest`) lists valid, case-exact paths to existing local files (and flags backslash/missing-file bugs).
+- Local static servers (`lib/static-server.ts`, `server.py`, `scripts/server.ps1`) serve `.ttf` (`1405/f.ttf`) as `font/ttf`.
+- UI layout (`style.css`, `#menu`, top 3 gold hero buttons, middle 5 compact legacy buttons in one row, `#progress`, `#mods`, `#lnx`) fits within `1280×720` and `1920×1080` PS4 viewports without wrapping or clipped buttons under `overflow: hidden`.
+- Offline caching and payload loading succeed on target PS4 hardware when exploit/cache files are touched (including `14.04` and `14.05`).
 
 ---
 
@@ -67,18 +68,24 @@ tests/            # Optional future validation scripts (not deployed to AppCache
 
 ## 5. Critical User Flows
 
-- **Flow: Root Menu Navigation**
-  1. Open `/index.html` over HTTP.
-  2. Hover each button and verify `#msgs` updates and resets on mouseout.
-  - **Expected Result:** All 7 host/restore links resolve (`200 OK`) and no donations button is rendered.
+- **Flow: Root Menu Navigation & Layout**
+  1. Open `/index.html` over HTTP at both `1280×720` and `1920×1080`.
+  2. Verify top row shows 3 gold two-line buttons (`Wobkot`, `Afterglow-AfUnix`, `Exlpo`), middle row shows all 5 legacy buttons (`5.05`–`9.00`) on a single line without wrapping, and bottom row shows `Restore Host`.
+  3. Hover each button and verify `#msgs` updates and resets on mouseout.
+  - **Expected Result:** All 9 host/restore links resolve (`200 OK`), zero overflow/clipping, and no donations button is rendered.
+
+- **Flow: `1404/` & `1405/` Asset & Manifest Integrity**
+  1. Run `node --test tests/static-server.test.ts`.
+  2. Request `/1404/`, `/1405/`, and `HEAD /1405/f.ttf` over HTTP.
+  - **Expected Result:** `200 OK`, `font/ttf` for `1405/f.ttf`, zero missing entries or backslashes in `1404/Cache.manifest` and `1405/Cache.manifest`. On desktop UA, `1404/index.html` displays `"ONLY PLAYSTATION 4 FIRMWARE 14.04 IS SUPPORTED"`. Hardware execution requires real PS4 `14.04` / `14.05` consoles.
 
 - **Flow: `g2all` UA Dispatch**
   1. Open `/g2all/index.html` with spoofed PS4 UAs (`5.05`, `7.55`, `9.00`, `11.00`, `12.00`, `12.50`, `13.50`, `14.02`, and `6.72`).
   - **Expected Result:** Each valid firmware redirects to its expected `cache*.html` (when uncached) or requests its expected exploit script; `6.72` shows `Unsupported Firmware`.
 
 - **Flow: Manifest Integrity**
-  1. Parse every `*.manifest` in `505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, and `g2all/`.
-  - **Expected Result:** Every listed file exists on disk (note: normalize `\` to `/` before evaluating paths on Linux/GitHub Pages).
+  1. Parse every `*.manifest` in `505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `g2all/`, `1404/`, and `1405/`.
+  - **Expected Result:** Every listed file exists on disk (note: normalize `\` to `/` before evaluating legacy `g2all/` paths on Linux/GitHub Pages; `1404/` and `1405/` must have zero backslashes).
 
 ---
 
@@ -93,6 +100,11 @@ Prioritize verification in this order:
 ---
 
 ## 7. Commands
+
+### Run Automated Static Server & Manifest Tests (Node)
+```bash
+node --test tests/static-server.test.ts
+```
 
 ### Start Local Test Server
 ```powershell

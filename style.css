@@ -175,6 +175,43 @@ hr {
     background-color: #daa520;
 }
 
+.btn-row {
+    margin: 4px auto;
+    white-space: nowrap;
+}
+
+.btn-hero {
+    width: 268px;
+    height: 74px;
+    padding: 8px 10px;
+    line-height: 1.25;
+    vertical-align: top;
+}
+
+.btn-hero-title {
+    display: block;
+    font-size: 23px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.btn-hero-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #fef3c7;
+}
+
+.btn-compact {
+    width: 198px;
+    height: 44px;
+    padding-bottom: 3px;
+    font-size: 17px;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
 .tanin-footer {
     position: fixed;
     left: 36px;

@@ -4,7 +4,7 @@
 
 **Project:** `p4jb` (Personal Fork of `GamerHack/GamerHack.github.io`)
 
-**Purpose:** Static, offline-capable PlayStation 4 Exploit Host serving WebKit/kernel jailbreaks, GoldHEN, and utility/game-mod payloads across PS4 firmware `5.05`, `6.72`, and `7.00`–`14.02`, plus User's Guide restore utilities.
+**Purpose:** Static, offline-capable PlayStation 4 Exploit Host serving WebKit/kernel jailbreaks, GoldHEN, and utility/game-mod payloads across PS4 firmware `5.05`, `6.72`, `7.00`–`14.02`, `14.04`, and `14.05`, plus User's Guide restore utilities.
 
 **Primary Users:**
 - PS4 console owners accessing the host via the PS4 WebKit Browser (online for initial cache installation, then offline).
@@ -47,7 +47,7 @@ This repository tracks both the production repository (`origin`) and the upstrea
 ### Git Safety Rules
 - **Never commit custom code on `upstream-main`.**
 - **Never run `git rebase` on `main` or `git push --force`** unless explicitly instructed by the user. Upstream updates are integrated via `git merge upstream-main` into `main` (see [DEPLOYMENT.md](docs/DEPLOYMENT.md)).
-- **Minimize upstream merge conflicts:** Avoid editing core exploit scripts (`505/exploit.js`, `672*/`, `900*/`, `g2all/700/`, `g2all/wobkot/`) unless the task explicitly targets them. Prefer additive, isolated files (e.g., a custom CSS override or modular JS file) over rewriting upstream HTML/JS inline.
+- **Minimize upstream merge conflicts:** Avoid editing core exploit scripts (`505/exploit.js`, `672*/`, `900*/`, `g2all/700/`, `g2all/wobkot/`, `1404/`, `1405/`) unless the task explicitly targets them. Prefer additive, isolated files (e.g., a custom CSS override or modular JS file) over rewriting upstream HTML/JS inline.
 - Use clean, conventional commit prefixes: `feat:`, `fix:`, `style:`, `docs:`, `chore:`.
 
 ---
@@ -59,7 +59,7 @@ This repository tracks both the production repository (`origin`) and the upstrea
 - Do not introduce Node/Webpack/Vite build pipelines, TypeScript compilation steps, or external runtime CDN dependencies—every offline host page must run directly from static files on the PS4 WebKit Browser.
 - Respect PS4 WebKit compatibility:
   - Legacy hosts (`505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `restore/`) use plain ES5-compatible `<script>` tags and `XMLHttpRequest`.
-  - ES Modules (`type="module"`) are used only in `g2all/700/` (FW `7.00`–`8.52`); `g2all/wobkot/` (`9.00`–`14.02`) loads via classic `<script src="wobkot/main.js">`.
+  - ES Modules (`type="module"`) are used in `g2all/700/` (FW `7.00`–`8.52`) and `1404/js/` (FW `14.04`); `g2all/wobkot/` (`9.00`–`14.02`) and `1405/` (`14.05`, using `f.ttf` FontFace trigger) load via classic `<script>` tags.
 - Always keep relative asset paths accurate (`../style.css`, `../../style.css`).
 - Whenever adding, renaming, or removing an asset used by an offline host, update its corresponding `*.manifest` file and bump the manifest content so PS4 AppCache detects the update.
 - Avoid unrelated changes to untouched firmware directories.
@@ -73,7 +73,7 @@ Before implementing any non-trivial change:
 1. Inspect relevant `/docs/*.md` files.
 2. Inspect the affected HTML pages, JS modules, CSS rules, and `*.manifest` files.
 3. Check whether the change touches core upstream files (assess merge-conflict impact).
-4. Identify affected firmware directories (`index.html`, `g2all/`, `505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `restore/`).
+4. Identify affected firmware directories (`index.html`, `g2all/`, `1404/`, `1405/`, `505/`, `672/`, `672goldhen/`, `900goldhen/`, `900v3/`, `restore/`).
 5. Identify manifest updates required for offline caching.
 6. Identify verification steps (static link/manifest checks, browser UA simulation, PS4 console test).
 7. Create a concise implementation plan before editing files when working on multi-file changes.
@@ -85,7 +85,7 @@ Before implementing any non-trivial change:
 During implementation:
 
 - Make focused, minimal changes.
-- Reuse existing CSS classes (`.btn`, `.btn-multi`, `.btn-onln`, `.btn-toolbox`) and layout IDs (`#menu`, `#progress`, `#msgs`, `#msgs2`, `#crypto`, `#mods`, `#lnx`) defined in [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), unless intentionally updating the design system.
+- Reuse existing CSS classes (`.btn`, `.btn-multi`, `.btn-hero`, `.btn-compact`, `.btn-row`, `.btn-onln`, `.btn-toolbox`) and layout IDs (`#menu`, `#progress`, `#msgs`, `#msgs2`, `#crypto`, `#mods`, `#lnx`) defined in [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), unless intentionally updating the design system.
 - Do not add external runtime fonts, analytics, or remote scripts to cached pages.
 - Keep `g2all/*.manifest` path-separator awareness in mind (prefer `/` for newly added entries and note existing `\` baseline entries documented in [ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
